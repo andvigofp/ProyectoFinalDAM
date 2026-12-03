@@ -140,7 +140,10 @@ class HelpdeskApiClient(context: Context) {
                     val sessionBaseUrl = tokenStore.getApiBaseUrl()
                     val isLoginRequest =
                         request.url().encodedPath() == "/api/auth/login"
-                    val response = if (sessionBaseUrl != null && !isLoginRequest) {
+                    val response =                     if (sessionBaseUrl != null &&
+                        !isLoginRequest &&
+                        BuildConfig.API_FALLBACK_URL.isNotBlank()
+                    ) {
                         val sessionBase = HttpUrl.parse(sessionBaseUrl)
                             ?: throw IllegalStateException()
                         val sessionRequest = request.newBuilder()

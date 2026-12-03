@@ -61,7 +61,7 @@ fun SelectorIncidenciaComponent(
         )
         ExposedDropdownMenuBox(
             expanded = expanded,
-            onExpandedChange = { if (enabled) expanded = !expanded }
+            onExpandedChange = { if (enabled) expanded = it }
         ) {
             OutlinedTextField(
                 value = value,

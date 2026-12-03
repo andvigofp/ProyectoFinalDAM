@@ -171,6 +171,9 @@ public class IncidenciaServicio {
                 .categorias(categoria)
                 .prioridades(prioridad)
                 .estados(estado)
+                // fecha_actualizacion es NOT NULL en la BD: si se deja a null,
+                // Hibernate inserta NULL explícitamente y MySQL rechaza el INSERT
+                .fechaActualizacion(LocalDateTime.now())
                 .build();
 
         Incidencias guardada = incidenciasRepositorio.save(incidencia);

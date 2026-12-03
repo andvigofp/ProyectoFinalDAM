@@ -45,6 +45,11 @@ public class ConfiguracionSeguridad {
                                 "/api/auth/restablecer-contrasena",
                                 "/api/catalogos/**",
 
+                                // Página de error de Spring Boot: si no se permite,
+                                // cualquier excepción (400/500) se convierte en un 401
+                                // "Debes iniciar sesión con un token JWT válido"
+                                "/error",
+
                                 // Swagger
                                 "/swagger-ui/**",
                                 "/swagger-ui.html",
