@@ -16,7 +16,6 @@ import retrofit2.converter.gson.GsonConverterFactory
 import java.io.IOException
 import java.util.concurrent.TimeUnit
 import okhttp3.HttpUrl
-import okhttp3.Interceptor
 import okhttp3.OkHttpClient
 
 private val Context.sessionDataStore by preferencesDataStore(
@@ -135,17 +134,19 @@ class HelpdeskApiClient(context: Context) {
                 //   (por defecto OkHttp espera 10 s).
                 // - Si la principal falla, durante un rato todas las peticiones
                 //   van directas al respaldo, sin volver a esperar cada vez.
-                .addInterceptor(Interceptor { chain ->
+                .addInterceptor { chain ->
                     val request = chain.request()
                     val sessionBaseUrl = tokenStore.getApiBaseUrl()
                     val isLoginRequest =
                         request.url().encodedPath() == "/api/auth/login"
-                    val response =                     if (sessionBaseUrl != null &&
+                    val response = if (sessionBaseUrl != null &&
                         !isLoginRequest &&
                         BuildConfig.API_FALLBACK_URL.isNotBlank()
                     ) {
                         val sessionBase = HttpUrl.parse(sessionBaseUrl)
-                            ?: throw IllegalStateException()
+                            ?: throw IllegalStateException(
+                                "La URL del servidor de la sesión no es válida."
+                            )
                         val sessionRequest = request.newBuilder()
                             .url(
                                 request.url().newBuilder()
@@ -180,7 +181,7 @@ class HelpdeskApiClient(context: Context) {
                                         ESPERA_PRINCIPAL_SEGUNDOS,
                                         TimeUnit.SECONDS
                                     ).proceed(request)
-                                } catch (exception: IOException) {
+                                } catch (_: IOException) {
                                     usarRespaldoHasta =
                                         System.currentTimeMillis() + DURACION_RESPALDO_MS
                                     chain.proceed(retryRequest)
@@ -197,13 +198,13 @@ class HelpdeskApiClient(context: Context) {
                         .toString()
                     tokenStore.pinApiBaseUrlIfMissing(apiBaseUrl)
                     response
-                })
-                .addInterceptor(Interceptor { chain ->
+                }
+                .addInterceptor { chain ->
                     val request = chain.request().newBuilder().apply {
                         tokenStore.get()?.let { header("Authorization", "Bearer $it") }
                     }.build()
                     chain.proceed(request)
-                })
+                }
                 .build()
         )
         .addConverterFactory(GsonConverterFactory.create())
