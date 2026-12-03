@@ -27,6 +27,13 @@ import com.example.helpdeskpro.modelo.IncidenciaDTO
 import com.example.helpdeskpro.ui.theme.HelpdeskProTheme
 
 
+/**
+ * Muestra un resumen de incidencia seleccionable en la lista del empleado.
+ *
+ * @param incidencia incidencia cuyos datos se presentan.
+ * @param onClick acción ejecutada al seleccionar la tarjeta.
+ * @param modifier modificador aplicado a la tarjeta.
+ */
 @Composable
 fun IncidenciaCardComponent(
     incidencia: IncidenciaDTO,
@@ -76,6 +83,7 @@ fun IncidenciaCardComponent(
 
 @Preview(showBackground = true, widthDp = 390)
 @Composable
+/** Previsualiza una tarjeta de incidencia del empleado. */
 private fun IncidenciaCardPreview() {
     HelpdeskProTheme(dynamicColor = false) {
         IncidenciaCardComponent(

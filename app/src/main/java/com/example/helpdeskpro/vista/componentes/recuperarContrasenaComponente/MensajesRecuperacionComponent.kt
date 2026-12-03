@@ -11,6 +11,13 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.helpdeskpro.ui.theme.HelpdeskProTheme
 
+/**
+ * Presenta los mensajes de error y éxito del proceso de recuperación.
+ *
+ * @param errorMessage mensaje de error, o null si no hay ninguno.
+ * @param successMessage mensaje de éxito, o null si no hay ninguno.
+ * @param modifier modificador aplicado a la columna.
+ */
 @Composable
 fun MensajesRecuperacionComponent(
     errorMessage: String?,
@@ -43,6 +50,7 @@ fun MensajesRecuperacionComponent(
 
 @Preview(showBackground = true, widthDp = 360)
 @Composable
+/** Previsualiza el contenedor de mensajes de recuperación. */
 private fun MensajesRecuperacionComponentPreview() {
     HelpdeskProTheme(dynamicColor = false) {
         MensajesRecuperacionComponent(

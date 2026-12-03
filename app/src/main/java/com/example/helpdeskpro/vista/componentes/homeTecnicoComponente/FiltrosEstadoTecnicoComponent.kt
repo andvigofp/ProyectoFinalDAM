@@ -24,6 +24,14 @@ private data class FiltroEstado(
     val etiqueta: String
 )
 
+/**
+ * Muestra los filtros de estado disponibles para las incidencias del técnico.
+ *
+ * @param filtroSeleccionado estado filtrado actualmente, o null si no hay filtro.
+ * @param onFiltroSeleccionado acción ejecutada al seleccionar o quitar un filtro.
+ * @param modifier modificador aplicado a la fila.
+ * @param etiquetas nombres visibles de los filtros de estado.
+ */
 @Composable
 fun FiltrosEstadoTecnicoComponent(
     filtroSeleccionado: String?,
@@ -69,11 +77,17 @@ fun FiltrosEstadoTecnicoComponent(
     }
 }
 
+/**
+ * Normaliza un estado para comparar sus variantes de espacios y mayúsculas.
+ *
+ * @return estado sin espacios exteriores, en mayúsculas y con espacios simples.
+ */
 private fun String.normalizarEstado(): String =
     trim().uppercase().replace('_', ' ').replace(Regex("\\s+"), " ")
 
 @Preview(showBackground = true, widthDp = 390)
 @Composable
+/** Previsualiza la fila de filtros de estado del técnico. */
 private fun FiltrosEstadoTecnicoComponentPreview() {
     HelpdeskProTheme(dynamicColor = false) {
         FiltrosEstadoTecnicoComponent(

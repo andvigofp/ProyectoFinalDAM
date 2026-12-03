@@ -9,6 +9,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import com.example.helpdeskpro.ui.theme.HelpdeskProTheme
 
+/**
+ * Muestra un botón flotante para iniciar la creación de una incidencia.
+ *
+ * @param onClick acción ejecutada al pulsar el botón.
+ * @param modifier modificador aplicado al botón.
+ */
 @Composable
 fun BotonNuevaIncidenciaFlotanteComponent(
     onClick: () -> Unit,
@@ -30,6 +36,7 @@ fun BotonNuevaIncidenciaFlotanteComponent(
 
 @Preview(showBackground = true)
 @Composable
+/** Previsualiza el botón flotante para crear una incidencia. */
 private fun BotonNuevaIncidenciaFlotanteComponentPreview() {
     HelpdeskProTheme(dynamicColor = false) {
         BotonNuevaIncidenciaFlotanteComponent(onClick = {})

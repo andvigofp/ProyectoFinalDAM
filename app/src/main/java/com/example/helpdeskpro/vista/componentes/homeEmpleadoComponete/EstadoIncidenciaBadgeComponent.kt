@@ -14,6 +14,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 
+/**
+ * Muestra el estado de una incidencia en una etiqueta con color contextual.
+ *
+ * @param estado estado que se presenta.
+ */
 @Composable
 fun EstadoIncidenciaBadgeComponent(estado: String) {
     val normalizedState = estado.uppercase().replace(" ", "_")
@@ -43,6 +48,7 @@ fun EstadoIncidenciaBadgeComponent(estado: String) {
 
 @Preview(showBackground = true)
 @Composable
+/** Previsualiza la etiqueta de estado de una incidencia. */
 private fun EstadoIncidenciaBadgeComponentPreview() {
     EstadoIncidenciaBadgeComponent(estado = "EN_PROGRESO")
 }

@@ -206,6 +206,7 @@ fun HistorialIncidenciaEmpleadoComponent(
 
 @Preview(showBackground = true, widthDp = 390)
 @Composable
+/** Previsualiza la cabecera del detalle de incidencia del empleado. */
 private fun CabeceraDetalleIncidenciaEmpleadoComponentPreview() {
     HelpdeskProTheme(dynamicColor = false) {
         CabeceraDetalleIncidenciaEmpleadoComponent(
@@ -221,6 +222,7 @@ private fun CabeceraDetalleIncidenciaEmpleadoComponentPreview() {
 
 @Preview(showBackground = true, widthDp = 390)
 @Composable
+/** Previsualiza la sección de comentarios de la incidencia. */
 private fun ComentariosIncidenciaEmpleadoComponentPreview() {
     HelpdeskProTheme(dynamicColor = false) {
         ComentariosIncidenciaEmpleadoComponent(
@@ -239,6 +241,7 @@ private fun ComentariosIncidenciaEmpleadoComponentPreview() {
 
 @Preview(showBackground = true, widthDp = 390)
 @Composable
+/** Previsualiza el historial de la incidencia. */
 private fun HistorialIncidenciaEmpleadoComponentPreview() {
     HelpdeskProTheme(dynamicColor = false) {
         HistorialIncidenciaEmpleadoComponent(

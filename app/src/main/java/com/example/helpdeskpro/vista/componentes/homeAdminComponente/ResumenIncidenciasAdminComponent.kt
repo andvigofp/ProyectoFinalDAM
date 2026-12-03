@@ -16,6 +16,13 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.example.helpdeskpro.modelo.HomeAdminDTO
 
+/**
+ * Presenta el recuento de incidencias en tarjetas agrupadas por estado.
+ *
+ * @param resumen recuento de incidencias que se va a mostrar.
+ * @param etiquetas etiquetas correspondientes a abiertas, en progreso y resueltas.
+ * @param modifier modificador aplicado al conjunto de tarjetas.
+ */
 @Composable
 fun ResumenIncidenciasAdminComponent(
     resumen: HomeAdminDTO,
@@ -44,6 +51,13 @@ fun ResumenIncidenciasAdminComponent(
     }
 }
 
+/**
+ * Muestra una tarjeta con una cantidad y su etiqueta.
+ *
+ * @param cantidad número que se muestra.
+ * @param etiqueta texto que describe la cantidad.
+ * @param modifier modificador aplicado a la tarjeta.
+ */
 @Composable
 private fun TarjetaResumenAdminComponent(
     cantidad: Int,

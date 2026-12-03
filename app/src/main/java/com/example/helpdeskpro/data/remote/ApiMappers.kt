@@ -13,6 +13,11 @@ import java.text.Normalizer
 import java.time.LocalDateTime
 import java.time.format.DateTimeFormatter
 
+/**
+ * Convierte la respuesta de un usuario al modelo usado en administración.
+ *
+ * @return usuario con los datos preparados para la administración.
+ */
 internal fun UserResponse.toAdminUsuario() = AdminUsuarioDTO(
     id = id,
     nombre = nombre,
@@ -24,6 +29,11 @@ internal fun UserResponse.toAdminUsuario() = AdminUsuarioDTO(
     activo = activo ?: false
 )
 
+/**
+ * Convierte la respuesta de un usuario al modelo de perfil.
+ *
+ * @return perfil con los datos del usuario y su fecha de registro formateada.
+ */
 internal fun UserResponse.toPerfil() = PerfilDTO(
     id = id,
     nombre = nombre,
@@ -35,6 +45,11 @@ internal fun UserResponse.toPerfil() = PerfilDTO(
     rol = rolNombre.toRoleCode()
 )
 
+/**
+ * Convierte la respuesta de una incidencia al modelo de las listas de empleado y administración.
+ *
+ * @return incidencia con la fecha y el estado formateados para mostrar.
+ */
 internal fun IncidentResponse.toIncidentList() = IncidenciaDTO(
     id = id,
     titulo = titulo,
@@ -44,6 +59,11 @@ internal fun IncidentResponse.toIncidentList() = IncidenciaDTO(
     estado = estadoNombre.toStateCode()
 )
 
+/**
+ * Convierte la respuesta de una incidencia al modelo de la lista del técnico.
+ *
+ * @return incidencia asignada con sus datos preparados para mostrar.
+ */
 internal fun IncidentResponse.toTechnicianList() = HomeTecnicoDTO(
     id = id,
     titulo = titulo,
@@ -54,6 +74,13 @@ internal fun IncidentResponse.toTechnicianList() = HomeTecnicoDTO(
     creador = usuarioNombre
 )
 
+/**
+ * Convierte la respuesta de una incidencia al modelo de detalle del técnico o administrador.
+ *
+ * @param comments comentarios asociados a la incidencia.
+ * @param history movimientos registrados para la incidencia.
+ * @return detalle de la incidencia con comentarios e historial.
+ */
 internal fun IncidentResponse.toDetail(
     comments: List<CommentResponse>,
     history: List<HistoryResponse>
@@ -88,6 +115,7 @@ internal fun IncidentResponse.toDetail(
  * @param comments comentarios de la incidencia.
  * @param history historial de la incidencia.
  * @param userId identificador del empleado autenticado.
+ * @return detalle adaptado para que lo consulte el empleado.
  */
 internal fun IncidentResponse.toEmployeeDetail(
     comments: List<CommentResponse>,
@@ -114,6 +142,9 @@ internal fun IncidentResponse.toEmployeeDetail(
 /**
  * Construye el historial del empleado a partir del historial de la API,
  * completándolo con la creación, la asignación y el estado actual de la incidencia.
+ *
+ * @param history movimientos registrados en la API para la incidencia.
+ * @return historial completo y listo para mostrar al empleado.
  */
 private fun IncidentResponse.toEmployeeHistory(
     history: List<HistoryResponse>
@@ -167,7 +198,12 @@ private fun IncidentResponse.toEmployeeHistory(
     return historial
 }
 
-/** Resume el texto del historial que guarda la API para mostrarlo al empleado. */
+/**
+ * Resume el texto del historial que guarda la API para mostrarlo al empleado.
+ *
+ * @param tecnicoNombre nombre del técnico asignado, si existe.
+ * @return texto del movimiento adaptado para el empleado.
+ */
 private fun HistoryResponse.toEmployeeText(tecnicoNombre: String?): String {
     val texto = accion.trim()
     return when {
@@ -183,6 +219,11 @@ private fun HistoryResponse.toEmployeeText(tecnicoNombre: String?): String {
     }
 }
 
+/**
+ * Cuenta las incidencias abiertas, en progreso y resueltas.
+ *
+ * @return resumen de incidencias para el panel de administración.
+ */
 internal fun List<IncidentResponse>.toAdminSummary(): HomeAdminDTO {
     val states = map { it.estadoNombre.toStateCode() }
     return HomeAdminDTO(
@@ -192,12 +233,22 @@ internal fun List<IncidentResponse>.toAdminSummary(): HomeAdminDTO {
     )
 }
 
+/**
+ * Normaliza el nombre de un rol al código usado por la aplicación.
+ *
+ * @return código ADMINISTRADOR, TECNICO o EMPLEADO.
+ */
 internal fun String.toRoleCode(): String = when (normalized()) {
     "administrador", "admin" -> "ADMINISTRADOR"
     "tecnico", "tecnica" -> "TECNICO"
     else -> "EMPLEADO"
 }
 
+/**
+ * Normaliza el nombre de un estado al código usado por la aplicación.
+ *
+ * @return código de estado reconocido o texto original en mayúsculas.
+ */
 internal fun String.toStateCode(): String = when (normalized()) {
     "abierta", "abierto" -> "ABIERTA"
     "en proceso", "en progreso" -> "EN PROGRESO"
@@ -206,16 +257,35 @@ internal fun String.toStateCode(): String = when (normalized()) {
     else -> uppercase()
 }
 
+/**
+ * Normaliza una etiqueta de catálogo para compararla sin diferencias de formato.
+ *
+ * @return texto en minúsculas, sin espacios extremos ni marcas diacríticas.
+ */
 internal fun String.catalogKey(): String = normalized()
 
+/**
+ * Elimina espacios extremos, marcas diacríticas y diferencias entre mayúsculas y minúsculas.
+ *
+ * @return texto normalizado en minúsculas.
+ */
 private fun String.normalized(): String = Normalizer
     .normalize(trim(), Normalizer.Form.NFD)
     .replace(Regex("\\p{Mn}+"), "")
     .lowercase()
 
-/** Fecha corta dd/MM para el historial. */
+/**
+ * Formatea la fecha corta dd/MM para el historial.
+ *
+ * @return fecha formateada sin el año.
+ */
 private fun String?.toShortDate(): String = toDisplayDate().substringBeforeLast('/')
 
+/**
+ * Convierte una fecha de la API al formato dd/MM/yyyy cuando es posible.
+ *
+ * @return fecha formateada, cadena vacía si no hay fecha o valor original si no se puede analizar.
+ */
 private fun String?.toDisplayDate(): String {
     if (this.isNullOrBlank()) return ""
     val datePart = substringBefore('T')

@@ -10,6 +10,12 @@ import com.example.helpdeskpro.modelo.PerfilDTO
 class PerfilRepositoryRemote(
     private val api: HelpdeskApi
 ) : com.example.helpdeskpro.data.repository.perfilRepository.PerfilRepository {
+    /**
+     * Obtiene el perfil autenticado y comprueba que corresponda al usuario solicitado.
+     *
+     * @param userId identificador del usuario cuyo perfil se solicita.
+     * @return perfil del usuario autenticado.
+     */
     override suspend fun obtenerPerfil(userId: String): PerfilDTO = apiCall {
         val user = api.currentUser()
         if (user.id.toString() != userId) {
@@ -18,6 +24,12 @@ class PerfilRepositoryRemote(
         user.toPerfil()
     }
 
+    /**
+     * Actualiza el perfil autenticado en el servidor.
+     *
+     * @param datos nuevos datos personales y contraseña opcional.
+     * @return perfil actualizado.
+     */
     override suspend fun actualizarPerfil(datos: EditarPerfilDTO): PerfilDTO = apiCall {
         val updated = api.updateCurrentUser(
             ProfileRequest(

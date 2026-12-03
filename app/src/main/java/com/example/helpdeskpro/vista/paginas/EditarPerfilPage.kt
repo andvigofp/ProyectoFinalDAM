@@ -38,6 +38,15 @@ import com.example.helpdeskpro.vista.componentes.editarPerfilComponente.BotonGua
 import com.example.helpdeskpro.vista.componentes.editarPerfilComponente.CamposEditarPerfilComponent
 import com.example.helpdeskpro.vista.componentes.toolbarComponenete.ToolbarComponent
 
+/**
+ * Muestra el formulario para editar el perfil y confirma el guardado.
+ *
+ * @param editarPerfilViewModel ViewModel que mantiene y valida los cambios.
+ * @param perfil perfil cuyos datos se editan.
+ * @param modifier modificador aplicado a la página.
+ * @param onVolver acción para regresar a la pantalla anterior.
+ * @param onGuardar acción ejecutada con los datos guardados correctamente.
+ */
 @Composable
 fun EditarPerfilPage(
     editarPerfilViewModel: EditarPerfilViewModel,
@@ -129,6 +138,7 @@ fun EditarPerfilPage(
 
 @Preview(showBackground = true, widthDp = 390, heightDp = 844)
 @Composable
+/** Previsualiza la página de edición del perfil. */
 private fun EditarPerfilPagePreview() {
     HelpdeskProTheme(dynamicColor = false) {
         Surface(color = MaterialTheme.colorScheme.surface) {
@@ -138,6 +148,7 @@ private fun EditarPerfilPagePreview() {
 }
 
 @Composable
+/** Presenta una muestra del formulario de edición del perfil. */
 private fun EditarPerfilPageContentPreview() {
     val perfil = PerfilDTO(
         id = 1L,

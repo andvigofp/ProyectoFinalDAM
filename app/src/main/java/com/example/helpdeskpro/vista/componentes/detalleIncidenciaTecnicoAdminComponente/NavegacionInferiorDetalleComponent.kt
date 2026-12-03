@@ -31,6 +31,7 @@ import com.example.helpdeskpro.ui.theme.HelpdeskProTheme
  * @param onIncidencias callback para abrir el listado de incidencias.
  * @param onPerfil callback para abrir el perfil.
  * @param modifier modificador aplicado a la barra.
+ * @param perfilSeleccionado indica si el perfil es la pestaña seleccionada.
  */
 @Composable
 fun NavegacionInferiorDetalleComponent(
@@ -106,6 +107,7 @@ private fun NavegacionInferiorDetalleItem(
 
 @Preview(showBackground = true, widthDp = 390)
 @Composable
+/** Previsualiza la navegación inferior del detalle de incidencia. */
 private fun NavegacionInferiorDetalleComponentPreview() {
     HelpdeskProTheme(dynamicColor = false) {
         NavegacionInferiorDetalleComponent(

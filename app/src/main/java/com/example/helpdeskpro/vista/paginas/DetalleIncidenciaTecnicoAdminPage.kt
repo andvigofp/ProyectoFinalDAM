@@ -257,6 +257,7 @@ fun DetalleIncidenciaTecnicoAdminPage(
 
 @Preview(showBackground = true, widthDp = 390, heightDp = 844)
 @Composable
+/** Previsualiza el detalle de una incidencia para el técnico o administrador. */
 private fun DetalleIncidenciaTecnicoPreview() {
     HelpdeskProTheme(dynamicColor = false) {
         val viewModel = remember {

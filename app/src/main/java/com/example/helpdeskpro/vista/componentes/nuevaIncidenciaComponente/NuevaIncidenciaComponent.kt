@@ -13,7 +13,28 @@ import androidx.compose.ui.unit.dp
 import com.example.helpdeskpro.R
 import com.example.helpdeskpro.ui.theme.HelpdeskProTheme
 
-/** Formulario reutilizable para registrar una incidencia. */
+/**
+ * Formulario reutilizable para registrar una incidencia.
+ *
+ * @param titulo título introducido para la incidencia.
+ * @param descripcion descripción introducida del problema.
+ * @param categoria categoría seleccionada.
+ * @param prioridad prioridad seleccionada.
+ * @param onTituloChange acción ejecutada al cambiar el título.
+ * @param onDescripcionChange acción ejecutada al cambiar la descripción.
+ * @param onCategoriaChange acción ejecutada al cambiar la categoría.
+ * @param onPrioridadChange acción ejecutada al cambiar la prioridad.
+ * @param onCrear acción ejecutada al solicitar la creación.
+ * @param categorias opciones disponibles para la categoría.
+ * @param prioridades opciones disponibles para la prioridad.
+ * @param modifier modificador aplicado al formulario.
+ * @param tituloError error de validación del título, si existe.
+ * @param descripcionError error de validación de la descripción, si existe.
+ * @param categoriaError error de validación de la categoría, si existe.
+ * @param prioridadError error de validación de la prioridad, si existe.
+ * @param errorMessage mensaje general de error, si existe.
+ * @param isLoading indica si la creación está en curso.
+ */
 @Composable
 fun NuevaIncidenciaComponent(
     titulo: String,
@@ -89,6 +110,7 @@ fun NuevaIncidenciaComponent(
 
 @Preview(showBackground = true, widthDp = 390, heightDp = 700)
 @Composable
+/** Previsualiza el formulario de nueva incidencia. */
 private fun NuevaIncidenciaComponentPreview() {
     HelpdeskProTheme(dynamicColor = false) {
         NuevaIncidenciaComponent(

@@ -7,6 +7,14 @@ import com.example.helpdeskpro.R
 import com.example.helpdeskpro.modelo.ButtonData
 import com.example.helpdeskpro.vista.componentes.buttonsComponente.AppButton
 
+/**
+ * Muestra el botón para guardar los cambios del perfil.
+ *
+ * @param modifier modificador aplicado al botón.
+ * @param onClick acción ejecutada al pulsarlo.
+ * @param enabled indica si el botón puede usarse.
+ * @param isLoading indica si el guardado está en curso.
+ */
 @Composable
 fun BotonGuardarEditarPerfilComponent(
     modifier: Modifier = Modifier,

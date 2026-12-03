@@ -39,6 +39,7 @@ fun BotonAsignarTecnicoComponent(
 
 @Preview(showBackground = true, widthDp = 390)
 @Composable
+/** Previsualiza el botón de asignación de técnico. */
 private fun BotonAsignarTecnicoComponentPreview() {
     HelpdeskProTheme(dynamicColor = false) {
         BotonAsignarTecnicoComponent(

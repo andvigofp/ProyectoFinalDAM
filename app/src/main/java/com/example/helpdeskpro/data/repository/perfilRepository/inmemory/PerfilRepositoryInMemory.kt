@@ -8,6 +8,14 @@ import com.example.helpdeskpro.modelo.PerfilDTO
 class PerfilRepositoryInMemory(
     private val store: InMemoryHelpdeskStore
 ) : PerfilRepository {
+    /**
+     * Busca el perfil del usuario en el almacén compartido.
+     *
+     * @param userId identificador del usuario.
+     * @return perfil encontrado.
+     * @throws IllegalArgumentException si el identificador no es numérico.
+     * @throws NoSuchElementException si no existe el perfil solicitado.
+     */
     override suspend fun obtenerPerfil(userId: String): PerfilDTO {
         val id = userId.toLongOrNull()
             ?: throw IllegalArgumentException("El identificador del usuario no es válido.")
@@ -15,6 +23,14 @@ class PerfilRepositoryInMemory(
             ?: throw NoSuchElementException("No se encontró el perfil solicitado.")
     }
 
+    /**
+     * Actualiza el perfil y sincroniza los datos visibles en administración.
+     *
+     * @param datos nuevos datos personales y contraseña opcional.
+     * @return perfil actualizado.
+     * @throws NoSuchElementException si no existe el perfil solicitado.
+     * @throws IllegalArgumentException si otra cuenta ya utiliza el correo indicado.
+     */
     override suspend fun actualizarPerfil(datos: EditarPerfilDTO): PerfilDTO {
         val usuario = store.usuarios[datos.id]
             ?: throw NoSuchElementException("No se encontró el perfil solicitado.")

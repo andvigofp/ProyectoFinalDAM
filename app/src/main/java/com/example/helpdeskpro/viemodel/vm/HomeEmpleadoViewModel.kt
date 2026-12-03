@@ -26,6 +26,7 @@ import kotlinx.coroutines.launch
  * @property uiState flujo observable del estado de la pantalla.
  * @param application aplicación Android usada para obtener recursos.
  * @param userId identificador del empleado.
+ * @param incidenciasRepository repositorio que proporciona las incidencias.
  */
 class HomeEmpleadoViewModel(
     application: Application,
@@ -38,6 +39,11 @@ class HomeEmpleadoViewModel(
     val uiState: StateFlow<HomeEmpleadoUiState> = _uiState.asStateFlow()
     private var loadJob: Job? = null
 
+    /**
+     * Actualiza el texto de búsqueda y programa una carga con espera breve.
+     *
+     * @param query texto introducido para buscar incidencias.
+     */
     fun onSearchQueryChange(query: String) {
         if (query == _uiState.value.searchQuery) return
         _uiState.update {
@@ -59,6 +65,12 @@ class HomeEmpleadoViewModel(
         cargarIncidencias(_uiState.value.searchQuery, debounce = false)
     }
 
+    /**
+     * Cancela la carga anterior y solicita las incidencias al repositorio.
+     *
+     * @param busqueda texto usado para filtrar las incidencias.
+     * @param debounce indica si se debe esperar antes de iniciar la carga.
+     */
     private fun cargarIncidencias(busqueda: String, debounce: Boolean) {
         loadJob?.cancel()
         loadJob = viewModelScope.launch {
@@ -98,7 +110,9 @@ class HomeEmpleadoViewModel(
         }
     }
 
-    /** Elimina el mensaje de error actual. */
+    /**
+     * Elimina el mensaje de error actual.
+     */
     fun limpiarError() {
         _uiState.update {
             it.copy(errorMessage = null)
@@ -111,6 +125,7 @@ class HomeEmpleadoViewModel(
  *
  * @param application aplicación Android asociada al ViewModel.
  * @param userId identificador del empleado.
+ * @param incidenciasRepository repositorio que proporciona las incidencias.
  */
 class HomeEmpleadoViewModelFactory(
     private val application: Application,
@@ -124,6 +139,7 @@ class HomeEmpleadoViewModelFactory(
      *
      * @param modelClass clase del ViewModel que se debe crear.
      * @return instancia del tipo solicitado.
+     * @throws IllegalArgumentException si la clase no corresponde a este ViewModel.
      */
     override fun <T : ViewModel> create(modelClass: Class<T>): T {
         if (modelClass.isAssignableFrom(HomeEmpleadoViewModel::class.java)) {

@@ -17,6 +17,12 @@ import com.example.helpdeskpro.modelo.PerfilDTO
 import com.example.helpdeskpro.ui.theme.HelpdeskProTheme
 
 
+/**
+ * Muestra los datos principales del perfil.
+ *
+ * @param perfil perfil cuyos datos se presentan.
+ * @param modifier modificador aplicado a la columna.
+ */
 @Composable
 fun CamposPerfilComponent(perfil: PerfilDTO, modifier: Modifier = Modifier) {
     Column(modifier = modifier.fillMaxWidth()) {
@@ -27,6 +33,13 @@ fun CamposPerfilComponent(perfil: PerfilDTO, modifier: Modifier = Modifier) {
     }
 }
 
+/**
+ * Presenta una etiqueta y su valor como un dato individual del perfil.
+ *
+ * @param label etiqueta descriptiva del dato.
+ * @param value valor correspondiente a la etiqueta.
+ * @param modifier modificador aplicado al elemento.
+ */
 @Composable
 fun DatoPerfilComponent(label: String, value: String, modifier: Modifier = Modifier) {
     Column(modifier = modifier.fillMaxWidth()) {
@@ -48,6 +61,7 @@ fun DatoPerfilComponent(label: String, value: String, modifier: Modifier = Modif
 
 @Preview(showBackground = true, widthDp = 360)
 @Composable
+/** Previsualiza los datos de un perfil. */
 private fun CamposPerfilComponentPreview() {
     HelpdeskProTheme(dynamicColor = false) {
         CamposPerfilComponent(

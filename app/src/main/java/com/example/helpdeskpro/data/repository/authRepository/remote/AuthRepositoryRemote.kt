@@ -20,6 +20,12 @@ class AuthRepositoryRemote(
     private val api: HelpdeskApi,
     private val tokenStore: SessionTokenStore
 ) : com.example.helpdeskpro.data.repository.authRepository.AuthRepository {
+    /**
+     * Autentica al usuario y guarda el token de sesión recibido.
+     *
+     * @param credenciales correo y contraseña proporcionados.
+     * @return sesión del usuario autenticado.
+     */
     override suspend fun iniciarSesion(credenciales: LoginDTO): SesionUsuarioDTO =
         apiCall {
             val response = api.login(LoginRequest(credenciales.email, credenciales.password))
@@ -31,6 +37,12 @@ class AuthRepositoryRemote(
             )
         }
 
+    /**
+     * Registra una cuenta en el servidor usando el departamento seleccionado.
+     *
+     * @param datos datos personales y credenciales de la nueva cuenta.
+     * @return sesión asociada a la cuenta registrada.
+     */
     override suspend fun crearCuenta(datos: CrearCuentaDTO): SesionUsuarioDTO = apiCall {
         val departmentId = api.catalog("departamentos")
             .firstOrNull { it.nombre.catalogKey() == datos.departamento.catalogKey() }
@@ -53,12 +65,22 @@ class AuthRepositoryRemote(
         )
     }
 
+    /**
+     * Solicita al servidor el envío del código de recuperación.
+     *
+     * @param solicitud correo de la cuenta que solicita recuperar la contraseña.
+     */
     override suspend fun recuperarContrasena(solicitud: RecuperarContrasenaDTO) {
         apiCall {
             api.requestPasswordRecovery(PasswordRecoveryRequest(solicitud.email))
         }
     }
 
+    /**
+     * Envía al servidor el código de recuperación y la nueva contraseña.
+     *
+     * @param solicitud correo, código de verificación y nueva contraseña.
+     */
     override suspend fun restablecerContrasena(solicitud: RestablecerContrasenaDTO) {
         apiCall {
             api.resetPassword(

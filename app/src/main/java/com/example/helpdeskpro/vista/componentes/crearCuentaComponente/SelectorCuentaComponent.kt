@@ -24,6 +24,18 @@ import androidx.compose.ui.unit.dp
 import com.example.helpdeskpro.R
 import com.example.helpdeskpro.ui.theme.HelpdeskProTheme
 
+/**
+ * Muestra un selector desplegable con etiqueta, opciones y error opcional.
+ *
+ * @param label etiqueta visible del selector.
+ * @param value opción seleccionada actualmente.
+ * @param placeholder texto de ayuda mostrado cuando no hay selección.
+ * @param options opciones disponibles.
+ * @param onOptionSelected acción ejecutada al seleccionar una opción.
+ * @param modifier modificador aplicado al selector.
+ * @param error mensaje de validación, si existe.
+ * @param enabled indica si el selector está habilitado.
+ */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun SelectorCuentaComponent(
@@ -89,6 +101,7 @@ fun SelectorCuentaComponent(
 
 @Preview(showBackground = true, widthDp = 360)
 @Composable
+/** Previsualiza el selector de departamento del formulario de cuenta. */
 private fun SelectorCuentaComponentPreview() {
     HelpdeskProTheme(dynamicColor = false) {
         SelectorCuentaComponent(

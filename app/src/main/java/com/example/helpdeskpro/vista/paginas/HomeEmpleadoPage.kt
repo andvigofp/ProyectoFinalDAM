@@ -201,6 +201,7 @@ fun HomeEmpleadoPage(
 
 @Preview(showBackground = true, widthDp = 390, heightDp = 844)
 @Composable
+/** Previsualiza la página principal del empleado. */
 private fun HomeEmpleadoPagePreview() {
     HelpdeskProTheme(dynamicColor = false) {
         val homeEmpleadoViewModel = remember {

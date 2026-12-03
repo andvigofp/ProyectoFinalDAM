@@ -24,6 +24,7 @@ import kotlinx.coroutines.launch
  * @property uiState flujo observable del estado del perfil.
  * @param application aplicación Android usada para obtener recursos.
  * @param userId identificador del usuario cuyo perfil se muestra.
+ * @param perfilRepository repositorio que carga y actualiza el perfil.
  */
 class PerfilViewModel(
     application: Application,
@@ -93,14 +94,18 @@ class PerfilViewModel(
         }
     }
 
-    /** Elimina el mensaje de error actual. */
+    /**
+     * Elimina el mensaje de error actual.
+     */
     fun limpiarError() {
         _uiState.update {
             it.copy(errorMessage = null)
         }
     }
 
-    /** Elimina los datos locales del perfil al cerrar la sesión. */
+    /**
+     * Elimina los datos locales del perfil al cerrar la sesión.
+     */
     fun limpiarPerfil() {
         _uiState.value = PerfilUiState()
     }
@@ -111,6 +116,7 @@ class PerfilViewModel(
  *
  * @param application aplicación Android asociada al ViewModel.
  * @param userId identificador del usuario cuyo perfil se gestiona.
+ * @param perfilRepository repositorio que carga y actualiza el perfil.
  */
 class PerfilViewModelFactory(
     private val application: Application,
@@ -124,6 +130,7 @@ class PerfilViewModelFactory(
      *
      * @param modelClass clase del ViewModel que se debe crear.
      * @return instancia del tipo solicitado.
+     * @throws IllegalArgumentException si la clase no corresponde a este ViewModel.
      */
     override fun <T : ViewModel> create(modelClass: Class<T>): T {
         if (modelClass.isAssignableFrom(PerfilViewModel::class.java)) {

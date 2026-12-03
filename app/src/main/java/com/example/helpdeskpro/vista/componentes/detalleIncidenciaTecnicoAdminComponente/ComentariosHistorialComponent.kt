@@ -34,6 +34,7 @@ fun ComentariosHistorialComponent(
 
 @Preview(showBackground = true, widthDp = 390)
 @Composable
+/** Previsualiza la sección de comentarios e historial. */
 private fun ComentariosHistorialComponentPreview() {
     HelpdeskProTheme(dynamicColor = false) {
         ComentariosHistorialComponent()

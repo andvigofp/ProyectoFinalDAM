@@ -37,6 +37,13 @@ import com.example.helpdeskpro.viemodel.vm.RestablecerContrasenaViewModel
 import com.example.helpdeskpro.vista.componentes.recuperarContrasenaComponente.CamposRestablecerContrasenaComponent
 import kotlinx.coroutines.delay
 
+/**
+ * Muestra el formulario para restablecer la contraseña mediante código.
+ *
+ * @param viewModel ViewModel que mantiene y procesa el formulario.
+ * @param onVolverLogin acción para regresar al inicio de sesión.
+ * @param modifier modificador aplicado a la página.
+ */
 @Composable
 fun RestablecerContrasenaPage(
     viewModel: RestablecerContrasenaViewModel,
@@ -63,6 +70,16 @@ fun RestablecerContrasenaPage(
 }
 
 @Composable
+/**
+ * Presenta los campos y acciones del formulario de restablecimiento.
+ *
+ * @param uiState valores, mensajes y estado de carga del formulario.
+ * @param onContrasenaChange acción ejecutada al cambiar la nueva contraseña.
+ * @param onCodigoChange acción ejecutada al cambiar el código de recuperación.
+ * @param onRestablecer acción ejecutada al solicitar el restablecimiento.
+ * @param onVolverLogin acción para regresar al inicio de sesión.
+ * @param modifier modificador aplicado al contenido.
+ */
 private fun RestablecerContrasenaPageContent(
     uiState: RestablecerContrasenaUiState,
     onContrasenaChange: (String) -> Unit,
@@ -155,6 +172,7 @@ private fun RestablecerContrasenaPageContent(
 
 @Preview(showBackground = true, widthDp = 360, heightDp = 800)
 @Composable
+/** Previsualiza el formulario para restablecer la contraseña. */
 private fun RestablecerContrasenaPagePreview() {
     HelpdeskProTheme(dynamicColor = false) {
         RestablecerContrasenaPageContent(

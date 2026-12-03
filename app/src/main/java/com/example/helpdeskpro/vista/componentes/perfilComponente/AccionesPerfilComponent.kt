@@ -21,6 +21,13 @@ import com.example.helpdeskpro.vista.componentes.alertDialogComponente.Confirmat
 import com.example.helpdeskpro.vista.componentes.alertDialogComponente.SuccessDialog
 import com.example.helpdeskpro.vista.componentes.buttonsComponente.AppButton
 
+/**
+ * Muestra las acciones de edición del perfil y cierre de sesión.
+ *
+ * @param onEditarPerfil acción para abrir la edición del perfil.
+ * @param onCerrarSesion acción ejecutada al confirmar el cierre de sesión.
+ * @param modifier modificador aplicado a la columna.
+ */
 @Composable
 fun AccionesPerfilComponent(
     onEditarPerfil: () -> Unit,
@@ -69,6 +76,7 @@ fun AccionesPerfilComponent(
 
 @Preview(showBackground = true, widthDp = 360)
 @Composable
+/** Previsualiza las acciones del perfil. */
 private fun AccionesPerfilComponentPreview() {
     HelpdeskProTheme(dynamicColor = false) {
         AccionesPerfilComponent(onEditarPerfil = {}, onCerrarSesion = {})

@@ -7,6 +7,12 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.sp
 import com.example.helpdeskpro.R
 
+/**
+ * Muestra la barra superior del detalle de una incidencia.
+ *
+ * @param onVolver acción para regresar a la pantalla anterior.
+ * @param modifier modificador aplicado a la barra.
+ */
 @Composable
 fun ToolbarDetalleIncidenciaComponent(
     onVolver: () -> Unit,

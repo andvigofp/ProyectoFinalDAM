@@ -96,6 +96,7 @@ fun SolucionIncidenciaComponent(
 
 @Preview(showBackground = true, widthDp = 390)
 @Composable
+/** Previsualiza el campo de solución de la incidencia. */
 private fun SolucionIncidenciaComponentPreview() {
     HelpdeskProTheme(dynamicColor = false) {
         SolucionIncidenciaComponent(

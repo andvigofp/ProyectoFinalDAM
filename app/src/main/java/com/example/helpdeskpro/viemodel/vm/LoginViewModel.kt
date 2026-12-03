@@ -24,6 +24,7 @@ import kotlinx.coroutines.launch
  *
  * @property uiState flujo observable del estado del formulario.
  * @param application aplicación Android usada para acceder a recursos.
+ * @param authRepository repositorio que autentica las credenciales.
  */
 class LoginViewModel(
     application: Application,
@@ -143,6 +144,7 @@ class LoginViewModel(
  * Crea instancias de [LoginViewModel].
  *
  * @param application aplicación Android asociada al ViewModel.
+ * @param authRepository repositorio que autentica las credenciales.
  */
 class LoginViewModelFactory(
     private val application: Application,
@@ -154,6 +156,7 @@ class LoginViewModelFactory(
      *
      * @param modelClass clase del ViewModel que se debe crear.
      * @return instancia del tipo solicitado.
+     * @throws IllegalArgumentException si la clase no corresponde a este ViewModel.
      */
     override fun <T : ViewModel> create(modelClass: Class<T>): T {
         if (modelClass.isAssignableFrom(LoginViewModel::class.java)) {

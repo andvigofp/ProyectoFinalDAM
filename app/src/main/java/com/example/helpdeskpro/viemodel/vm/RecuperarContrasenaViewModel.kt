@@ -25,6 +25,7 @@ import kotlinx.coroutines.launch
  *
  * @property uiState flujo observable del estado del formulario.
  * @param application aplicación Android usada para acceder a recursos.
+ * @param authRepository repositorio que solicita la recuperación.
  */
 class RecuperarContrasenaViewModel(
     application: Application,
@@ -112,6 +113,7 @@ class RecuperarContrasenaViewModel(
  * Crea instancias de [RecuperarContrasenaViewModel].
  *
  * @param application aplicación Android asociada al ViewModel.
+ * @param authRepository repositorio que solicita la recuperación.
  */
 class RecuperarContrasenaViewModelFactory(
     private val application: Application,
@@ -123,6 +125,7 @@ class RecuperarContrasenaViewModelFactory(
      *
      * @param modelClass clase del ViewModel que se debe crear.
      * @return instancia del tipo solicitado.
+     * @throws IllegalArgumentException si la clase no corresponde a este ViewModel.
      */
     override fun <T : ViewModel> create(modelClass: Class<T>): T {
         if (modelClass.isAssignableFrom(RecuperarContrasenaViewModel::class.java)) {

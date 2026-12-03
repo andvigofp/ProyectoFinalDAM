@@ -9,6 +9,13 @@ import com.example.helpdeskpro.R
 import com.example.helpdeskpro.ui.theme.HelpdeskProTheme
 
 @Composable
+/**
+ * Muestra un botón para alternar la visibilidad de la contraseña.
+ *
+ * @param visible indica si la contraseña está visible.
+ * @param onClick acción ejecutada al cambiar la visibilidad.
+ * @param enabled indica si el botón está habilitado.
+ */
 fun BotonVisibilidadContrasenaLoginComponent(
     visible: Boolean,
     onClick: () -> Unit,
@@ -21,6 +28,7 @@ fun BotonVisibilidadContrasenaLoginComponent(
 
 @Preview(showBackground = true)
 @Composable
+/** Previsualiza el control de visibilidad de la contraseña. */
 private fun BotonVisibilidadContrasenaLoginComponentPreview() {
     HelpdeskProTheme(dynamicColor = false) {
         BotonVisibilidadContrasenaLoginComponent(visible = false, onClick = {})

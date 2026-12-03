@@ -26,11 +26,21 @@ private val Context.sessionDataStore by preferencesDataStore(
     }
 )
 
+/**
+ * Almacena el token de sesión cifrado en DataStore.
+ *
+ * @param context contexto usado para acceder al almacén de preferencias.
+ */
 class SessionTokenStore(context: Context) {
     private val dataStore = context.applicationContext.sessionDataStore
     private val tokenKey = stringPreferencesKey(TOKEN_KEY)
     private val cipher = AndroidKeystoreTokenCipher()
 
+    /**
+     * Lee el token de sesión y cifra los valores heredados que aún estén sin cifrar.
+     *
+     * @return token descifrado, o null si no hay ninguno almacenado.
+     */
     fun get(): String? = runBlocking {
         val storedToken = dataStore.data.first()[tokenKey] ?: return@runBlocking null
         if (storedToken.startsWith(ENCRYPTED_TOKEN_PREFIX)) {
@@ -46,6 +56,11 @@ class SessionTokenStore(context: Context) {
         }
     }
 
+    /**
+     * Cifra y guarda el token de sesión.
+     *
+     * @param token token que se va a almacenar.
+     */
     suspend fun save(token: String) {
         val encryptedToken = cipher.encrypt(token)
         dataStore.edit { preferences ->
@@ -53,6 +68,9 @@ class SessionTokenStore(context: Context) {
         }
     }
 
+    /**
+     * Elimina el token de sesión almacenado.
+     */
     suspend fun clear() {
         dataStore.edit { preferences ->
             preferences.remove(tokenKey)
@@ -65,6 +83,11 @@ class SessionTokenStore(context: Context) {
     }
 }
 
+/**
+ * Configura Retrofit y OkHttp para acceder a la API de Helpdesk Pro.
+ *
+ * @param context contexto de la aplicación usado para la sesión.
+ */
 class HelpdeskApiClient(context: Context) {
     val tokenStore = SessionTokenStore(context)
     val api: HelpdeskApi = Retrofit.Builder()
@@ -134,6 +157,14 @@ class HelpdeskApiClient(context: Context) {
 
 class ApiException(message: String, cause: Throwable? = null) : Exception(message, cause)
 
+/**
+ * Ejecuta una llamada a la API y convierte los errores de red o HTTP en [ApiException].
+ *
+ * @param T tipo del valor producido por la llamada.
+ * @param block operación suspendida que se ejecuta.
+ * @return resultado de la operación si se completa correctamente.
+ * @throws ApiException si la API devuelve un error HTTP o no es posible conectar.
+ */
 suspend fun <T> apiCall(block: suspend () -> T): T = try {
     block()
 } catch (exception: CancellationException) {

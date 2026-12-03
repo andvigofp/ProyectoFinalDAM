@@ -19,6 +19,16 @@ import androidx.compose.ui.unit.dp
 import com.example.helpdeskpro.R
 import com.example.helpdeskpro.ui.theme.HelpdeskProTheme
 
+/**
+ * Muestra el campo de correo y permite enviar la solicitud desde el teclado.
+ *
+ * @param email correo actual.
+ * @param onEmailChange acción ejecutada al cambiar el correo.
+ * @param onEnviar acción ejecutada al confirmar desde el teclado.
+ * @param modifier modificador aplicado al campo.
+ * @param error mensaje de validación del correo, si existe.
+ * @param enabled indica si el campo está habilitado.
+ */
 @Composable
 fun EmailRecuperacionComponent(
     email: String,
@@ -57,6 +67,7 @@ fun EmailRecuperacionComponent(
 
 @Preview(showBackground = true, widthDp = 360)
 @Composable
+/** Previsualiza el campo de correo para recuperación de contraseña. */
 private fun EmailRecuperacionComponentPreview() {
     HelpdeskProTheme(dynamicColor = false) {
         EmailRecuperacionComponent(

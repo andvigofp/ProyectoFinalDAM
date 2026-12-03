@@ -28,6 +28,14 @@ import androidx.compose.ui.unit.dp
 import com.example.helpdeskpro.R
 import com.example.helpdeskpro.ui.theme.HelpdeskProTheme
 
+/**
+ * Muestra un campo de búsqueda con icono y texto de ayuda.
+ *
+ * @param query texto de búsqueda actual.
+ * @param onQueryChange acción ejecutada al cambiar la búsqueda.
+ * @param placeholder texto mostrado cuando la búsqueda está vacía.
+ * @param modifier modificador aplicado al campo.
+ */
 @Composable
 fun SearchComponente(
     query: String,
@@ -86,6 +94,7 @@ fun SearchComponente(
 
 @Preview(showBackground = true, widthDp = 390)
 @Composable
+/** Previsualiza el campo de búsqueda. */
 private fun SearchComponentePreview() {
     HelpdeskProTheme(dynamicColor = false) {
         SearchComponente(

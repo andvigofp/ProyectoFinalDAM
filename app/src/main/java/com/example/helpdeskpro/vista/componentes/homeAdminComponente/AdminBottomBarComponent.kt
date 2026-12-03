@@ -23,6 +23,16 @@ import com.example.helpdeskpro.R
 
 enum class AdminTab { PANEL, INCIDENCIAS, USUARIOS, PERFIL }
 
+/**
+ * Muestra la navegación inferior del panel de administración.
+ *
+ * @param selectedTab pestaña que aparece seleccionada.
+ * @param onPanel acción de navegación al panel.
+ * @param onIncidencias acción de navegación a las incidencias.
+ * @param onUsuarios acción de navegación a la gestión de usuarios.
+ * @param onPerfil acción de navegación al perfil.
+ * @param modifier modificador aplicado a la barra.
+ */
 @Composable
 fun AdminBottomBarComponent(
     selectedTab: AdminTab,

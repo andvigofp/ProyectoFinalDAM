@@ -46,6 +46,7 @@ import com.example.helpdeskpro.vista.componentes.recuperarContrasenaComponente.M
  * @param recuperarContrasenaViewModel ViewModel que mantiene y valida el formulario.
  * @param modifier modificador aplicado a la pantalla.
  * @param onVolverLogin acción para regresar al inicio de sesión.
+ * @param onSolicitudEnviada acción ejecutada con el correo al enviar la solicitud.
  */
 @Composable
 fun RecuperarContrasenaPage(
@@ -83,6 +84,15 @@ fun RecuperarContrasenaPage(
 }
 
 @Composable
+/**
+ * Presenta el formulario de recuperación con su estado y acciones.
+ *
+ * @param uiState valores, mensajes y estado de carga del formulario.
+ * @param onEmailChange acción ejecutada al cambiar el correo.
+ * @param onEnviar acción ejecutada al solicitar el envío.
+ * @param onVolverLogin acción para regresar al inicio de sesión.
+ * @param modifier modificador aplicado al contenido.
+ */
 private fun RecuperarContrasenaPageContent(
     uiState: RecuperarContrasenaUiState,
     onEmailChange: (String) -> Unit,
@@ -159,6 +169,7 @@ private fun RecuperarContrasenaPageContent(
 
 @Preview(showBackground = true, widthDp = 360, heightDp = 800)
 @Composable
+/** Previsualiza el formulario de recuperación de contraseña. */
 private fun RecuperarContrasenaPagePreview() {
     HelpdeskProTheme(dynamicColor = false) {
         RecuperarContrasenaPageContent(

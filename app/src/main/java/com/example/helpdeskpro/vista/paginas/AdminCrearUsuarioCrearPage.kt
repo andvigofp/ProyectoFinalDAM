@@ -35,6 +35,15 @@ import com.example.helpdeskpro.vista.componentes.alertDialogComponente.SuccessDi
 import com.example.helpdeskpro.vista.componentes.buttonsComponente.AppButton
 import com.example.helpdeskpro.vista.componentes.toolbarComponenete.ToolbarComponent
 
+/**
+ * Muestra el formulario para crear un usuario o editar uno existente.
+ *
+ * @param usuario usuario que se edita, o null al crear una cuenta.
+ * @param idNuevoUsuario identificador asignado al nuevo usuario.
+ * @param modifier modificador aplicado a la página.
+ * @param onVolver acción para regresar a la pantalla anterior.
+ * @param onGuardar acción que guarda el usuario y recibe los datos, la contraseña y el callback de éxito.
+ */
 @Composable
 fun AdminCrearUsuarioCrearPage(
     usuario: AdminUsuarioDTO?,
@@ -153,6 +162,7 @@ fun AdminCrearUsuarioCrearPage(
 
 @Preview(showBackground = true)
 @Composable
+/** Previsualiza el formulario de creación de usuarios. */
 private fun AdminUsuarioPagePreview() {
     HelpdeskProTheme(dynamicColor = false) {
         Surface(color = MaterialTheme.colorScheme.surface) {

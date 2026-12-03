@@ -126,7 +126,9 @@ fun AppNavigation(modifier: Modifier = Modifier) {
         }
     }
 
-    /** Regresa al login o lo abre si no hay una pantalla anterior. */
+    /**
+     * Regresa a la pantalla anterior o abre el inicio de sesión si no hay historial.
+     */
     fun volverALogin() {
         if (!navController.popBackStack()) {
             navigate(RouteNavigation.Login)

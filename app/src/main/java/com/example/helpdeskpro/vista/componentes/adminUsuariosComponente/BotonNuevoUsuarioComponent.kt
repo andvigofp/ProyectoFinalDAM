@@ -14,6 +14,11 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.example.helpdeskpro.R
 
+/**
+ * Muestra el botón flotante para iniciar la creación de un usuario.
+ *
+ * @param onClick acción ejecutada al pulsar el botón.
+ */
 @Composable
 fun BotonNuevoUsuarioComponent(onClick: () -> Unit) {
     FloatingActionButton(

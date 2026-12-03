@@ -25,6 +25,7 @@ import kotlinx.coroutines.launch
  * @property uiState flujo observable del estado del formulario.
  * @param application aplicación Android usada para acceder a recursos.
  * @param userId identificador del usuario que registra la incidencia.
+ * @param incidenciasRepository repositorio que crea la incidencia.
  */
 class NuevaIncidenciaViewModel(
     application: Application,
@@ -200,6 +201,7 @@ class NuevaIncidenciaViewModel(
  *
  * @param application aplicación Android asociada al ViewModel.
  * @param userId identificador del usuario que registra la incidencia.
+ * @param incidenciasRepository repositorio que crea la incidencia.
  */
 class NuevaIncidenciaViewModelFactory(
     private val application: Application,
@@ -213,6 +215,7 @@ class NuevaIncidenciaViewModelFactory(
      *
      * @param modelClass clase del ViewModel que se debe crear.
      * @return instancia del tipo solicitado.
+     * @throws IllegalArgumentException si la clase no corresponde a este ViewModel.
      */
     override fun <T : ViewModel> create(modelClass: Class<T>): T {
         if (modelClass.isAssignableFrom(NuevaIncidenciaViewModel::class.java)) {

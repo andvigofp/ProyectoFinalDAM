@@ -26,6 +26,15 @@ import com.example.helpdeskpro.R
 import com.example.helpdeskpro.ui.theme.HelpdeskProTheme
 import com.example.helpdeskpro.viemodel.ustate.LoginUiState
 
+/**
+ * Muestra los campos de correo y contraseña del formulario de inicio de sesión.
+ *
+ * @param uiState valores, errores y estado de carga del formulario.
+ * @param onEmailChange acción ejecutada al cambiar el correo.
+ * @param onPasswordChange acción ejecutada al cambiar la contraseña.
+ * @param onLogin acción ejecutada al confirmar desde el teclado.
+ * @param modifier modificador aplicado a los campos.
+ */
 @Composable
 fun CamposLoginComponent(
     uiState: LoginUiState,
@@ -102,6 +111,7 @@ fun CamposLoginComponent(
 
 @Preview(showBackground = true, widthDp = 360)
 @Composable
+/** Previsualiza los campos del formulario de inicio de sesión. */
 private fun CamposLoginComponentPreview() {
     HelpdeskProTheme(dynamicColor = false) {
         CamposLoginComponent(

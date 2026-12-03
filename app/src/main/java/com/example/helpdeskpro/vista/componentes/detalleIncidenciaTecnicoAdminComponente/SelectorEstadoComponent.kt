@@ -37,12 +37,12 @@ import com.example.helpdeskpro.ui.theme.HelpdeskProTheme
  * Selector desplegable del estado de una incidencia.
  *
  * @param estado estado seleccionado actualmente.
- * @param estados opciones disponibles.
- * @param onEstadoChange callback cuando cambia la selección.
+ * @param estados opciones disponibles para seleccionar.
+ * @param onEstadoChange acción ejecutada al cambiar el estado.
  * @param modifier modificador aplicado al selector.
  * @param enabled indica si el selector está habilitado.
- * @param titulo texto de la etiqueta (por defecto "Cambiar estado").
- * @param placeholder texto mostrado cuando no hay selección.
+ * @param titulo texto de la etiqueta del selector.
+ * @param placeholder texto mostrado cuando no hay estado seleccionado.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -155,6 +155,7 @@ fun SelectorEstadoComponent(
 
 @Preview(showBackground = true, widthDp = 390)
 @Composable
+/** Previsualiza el selector de estado de la incidencia. */
 private fun SelectorEstadoComponentPreview() {
     HelpdeskProTheme(dynamicColor = false) {
         SelectorEstadoComponent(

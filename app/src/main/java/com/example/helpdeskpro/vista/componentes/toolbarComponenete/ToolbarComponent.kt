@@ -19,6 +19,15 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.example.helpdeskpro.R
 
+/**
+ * Muestra una barra superior con título y una acción opcional para volver.
+ *
+ * @param titulo título que se muestra.
+ * @param modifier modificador aplicado a la fila.
+ * @param onVolver acción para regresar; si es null, no se muestra el botón.
+ * @param backEnabled indica si el botón para volver está habilitado.
+ * @param titleStyle estilo tipográfico del título.
+ */
 @Composable
 fun ToolbarComponent(
     titulo: String,

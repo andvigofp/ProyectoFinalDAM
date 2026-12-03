@@ -17,6 +17,14 @@ import androidx.compose.ui.unit.dp
 import com.example.helpdeskpro.R
 import com.example.helpdeskpro.viemodel.ustate.RestablecerContrasenaUiState
 
+/**
+ * Muestra los campos de correo, nueva contraseña y código de recuperación.
+ *
+ * @param uiState valores, errores y estado de carga del formulario.
+ * @param onContrasenaChange acción ejecutada al cambiar la nueva contraseña.
+ * @param onCodigoChange acción ejecutada al cambiar el código.
+ * @param modifier modificador aplicado a la columna.
+ */
 @Composable
 fun CamposRestablecerContrasenaComponent(
     uiState: RestablecerContrasenaUiState,
@@ -59,6 +67,18 @@ fun CamposRestablecerContrasenaComponent(
     }
 }
 
+/**
+ * Presenta un campo del formulario de recuperación con su etiqueta y validación.
+ *
+ * @param label etiqueta visible del campo.
+ * @param value valor actual.
+ * @param placeholder texto de ayuda cuando el valor está vacío.
+ * @param error mensaje de validación, si existe.
+ * @param keyboardType tipo de teclado solicitado.
+ * @param onValueChange acción ejecutada al cambiar el valor.
+ * @param enabled indica si el campo está habilitado.
+ * @param ocultarTexto indica si el contenido debe mostrarse como contraseña.
+ */
 @Composable
 private fun CampoRecuperacion(
     label: String,

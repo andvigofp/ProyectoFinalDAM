@@ -17,6 +17,14 @@ import com.example.helpdeskpro.R
 import com.example.helpdeskpro.ui.theme.HelpdeskProTheme
 import java.util.Locale
 
+/**
+ * Muestra el avatar asociado al nombre del usuario.
+ *
+ * @param nombre nombre del usuario.
+ * @param apellidos apellidos del usuario.
+ * @param modifier modificador aplicado al avatar.
+ * @param size diámetro del avatar.
+ */
 @Composable
 fun AvatarPerfilComponent(
     nombre: String,
@@ -52,6 +60,7 @@ fun AvatarPerfilComponent(
 
 @Preview(showBackground = true)
 @Composable
+/** Previsualiza el avatar del perfil. */
 private fun AvatarPerfilComponentPreview() {
     HelpdeskProTheme(dynamicColor = false) {
         AvatarPerfilComponent(nombre = "Ana", apellidos = "Pérez")

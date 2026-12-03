@@ -20,6 +20,17 @@ import androidx.compose.ui.unit.dp
 import com.example.helpdeskpro.R
 import com.example.helpdeskpro.viemodel.ustate.EditarPerfilUiState
 
+/**
+ * Muestra los campos del formulario de edición del perfil.
+ *
+ * @param uiState valores y errores actuales del formulario.
+ * @param onNombreChange acción ejecutada al cambiar el nombre.
+ * @param onApellidosChange acción ejecutada al cambiar los apellidos.
+ * @param onEmailChange acción ejecutada al cambiar el correo.
+ * @param onTelefonoChange acción ejecutada al cambiar el teléfono.
+ * @param onContrasenaChange acción ejecutada al cambiar la contraseña.
+ * @param modifier modificador aplicado al contenedor de campos.
+ */
 @Composable
 fun CamposEditarPerfilComponent(
     uiState: EditarPerfilUiState,
@@ -79,6 +90,18 @@ fun CamposEditarPerfilComponent(
     }
 }
 
+/**
+ * Muestra un campo de texto etiquetado para editar un dato del perfil.
+ *
+ * @param label etiqueta visible del campo.
+ * @param value valor actual del campo.
+ * @param placeholder texto de ayuda mostrado cuando el campo está vacío.
+ * @param onValueChange acción ejecutada al modificar el valor.
+ * @param keyboardType tipo de teclado solicitado.
+ * @param error mensaje de validación, si existe.
+ * @param visualTransformation transformación visual aplicada al valor.
+ * @param enabled indica si el campo está habilitado.
+ */
 @Composable
 private fun CampoEditarPerfil(
     label: String,

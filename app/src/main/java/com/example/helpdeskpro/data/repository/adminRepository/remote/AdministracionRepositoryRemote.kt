@@ -13,15 +13,38 @@ import com.example.helpdeskpro.modelo.HomeAdminDTO
 class AdministracionRepositoryRemote(
     private val api: HelpdeskApi
 ) : com.example.helpdeskpro.data.repository.adminRepository.AdministracionRepository {
+    /**
+     * Obtiene el resumen de incidencias desde el servidor.
+     *
+     * @return recuento de incidencias por estado.
+     */
     override suspend fun obtenerResumen(): HomeAdminDTO = apiCall {
         api.incidents().toAdminSummary()
     }
 
+    /**
+     * Busca usuarios en el servidor.
+     *
+     * @param busqueda texto usado para filtrar los usuarios.
+     * @return usuarios coincidentes convertidos al modelo de administración.
+     */
     override suspend fun obtenerUsuarios(busqueda: String): List<AdminUsuarioDTO> =
         apiCall { api.users(busqueda).map { it.toAdminUsuario() } }
 
+    /**
+     * Devuelve el identificador de usuario gestionado localmente.
+     *
+     * @return cero, ya que el servidor asigna los identificadores.
+     */
     override fun siguienteUsuarioId(): Long = 0L
 
+    /**
+     * Crea o actualiza un usuario en el servidor.
+     *
+     * @param usuario datos administrativos del usuario.
+     * @param password contraseña para crear la cuenta o cambiarla.
+     * @return datos del usuario guardado.
+     */
     override suspend fun guardarUsuario(
         usuario: AdminUsuarioDTO,
         password: String?

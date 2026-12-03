@@ -121,6 +121,7 @@ fun NuevaIncidenciaPage(
 
 @Preview(showBackground = true, widthDp = 390, heightDp = 844)
 @Composable
+/** Previsualiza el formulario de creación de incidencias. */
 private fun NuevaIncidenciaPagePreview() {
     HelpdeskProTheme(dynamicColor = false) {
         val nuevaIncidenciaViewModel = remember {

@@ -39,8 +39,7 @@ fun BotonGuardarEstadoComponent(
 /**
  * Presenta un botón de acción de detalle con el estado de carga.
  *
- * @param texto texto normal del botón.
- * @param textoCargando texto mostrado durante la carga.
+ * @param textoResource recurso de texto mostrado en el botón.
  * @param onClick callback al pulsar el botón.
  * @param modifier modificador aplicado al botón.
  * @param isLoading indica si la acción está en curso.
@@ -66,6 +65,7 @@ private fun BotonAccionDetalleIncidencia(
 
 @Preview(showBackground = true, widthDp = 390)
 @Composable
+/** Previsualiza el botón para guardar el estado de la incidencia. */
 private fun BotonGuardarEstadoComponentPreview() {
     HelpdeskProTheme(dynamicColor = false) {
         BotonGuardarEstadoComponent(

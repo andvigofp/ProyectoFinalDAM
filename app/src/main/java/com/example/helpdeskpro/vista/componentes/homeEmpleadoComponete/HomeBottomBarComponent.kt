@@ -21,6 +21,15 @@ import com.example.helpdeskpro.R
 import com.example.helpdeskpro.ui.theme.HelpdeskProTheme
 
 
+/**
+ * Muestra la navegación inferior de las pantallas del empleado.
+ *
+ * @param selectedTab pestaña que aparece seleccionada.
+ * @param onInicio acción de navegación al inicio.
+ * @param onNueva acción de navegación al formulario de nueva incidencia.
+ * @param onPerfil acción de navegación al perfil.
+ * @param modifier modificador aplicado a la barra.
+ */
 @Composable
 fun HomeBottomBarComponent(
     selectedTab: HomeTab,
@@ -48,6 +57,13 @@ fun HomeBottomBarComponent(
     }
 }
 
+/**
+ * Presenta una opción de navegación inferior dentro de la barra del empleado.
+ *
+ * @param label texto visible de la opción.
+ * @param selected indica si la opción está seleccionada.
+ * @param onClick acción ejecutada al pulsar la opción.
+ */
 @Composable
 private fun RowScope.HomeBottomBarItemComponent(
     label: String,
@@ -79,6 +95,7 @@ private fun RowScope.HomeBottomBarItemComponent(
 
 @Preview(showBackground = true, widthDp = 390)
 @Composable
+/** Previsualiza la navegación inferior del empleado. */
 private fun HomeBottomBarComponentPreview() {
     HelpdeskProTheme(dynamicColor = false) {
         HomeBottomBarComponent(

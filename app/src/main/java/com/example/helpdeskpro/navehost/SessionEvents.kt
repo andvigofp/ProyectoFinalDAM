@@ -27,7 +27,9 @@ object SessionEvents {
         _navigation.emit(route)
     }
 
-    /** Publica un evento que indica que la sesión no está autorizada. */
+    /**
+     * Publica un evento que indica que la sesión no está autorizada.
+     */
     suspend fun emitForbidden() {
         _forbidden.emit(Unit)
     }

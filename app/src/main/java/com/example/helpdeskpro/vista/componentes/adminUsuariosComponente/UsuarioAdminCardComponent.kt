@@ -23,6 +23,13 @@ import com.example.helpdeskpro.R
 import com.example.helpdeskpro.modelo.AdminUsuarioDTO
 import com.example.helpdeskpro.vista.componentes.perfilComponente.AvatarPerfilComponent
 
+/**
+ * Muestra una tarjeta con los datos y la acción de edición de un usuario.
+ *
+ * @param usuario usuario cuyos datos se presentan.
+ * @param onEditar acción ejecutada al solicitar la edición.
+ * @param modifier modificador aplicado a la tarjeta.
+ */
 @Composable
 fun UsuarioAdminCardComponent(
     usuario: AdminUsuarioDTO,

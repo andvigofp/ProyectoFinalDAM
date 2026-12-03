@@ -28,6 +28,7 @@ import kotlinx.coroutines.launch
  * @param userId identificador del usuario autenticado.
  * @param incidenciaId identificador de la incidencia mostrada.
  * @param esAdmin indica si la pantalla la usa un administrador (puede asignar técnico).
+ * @param incidenciasRepository repositorio que carga y actualiza la incidencia.
  * @param administracionRepository repositorio para obtener los técnicos disponibles.
  */
 class DetalleIncidenciaTecnicoAdminViewModel(
@@ -324,6 +325,7 @@ class DetalleIncidenciaTecnicoAdminViewModel(
  * @param userId identificador del usuario autenticado.
  * @param incidenciaId identificador de la incidencia seleccionada.
  * @param esAdmin indica si la pantalla la usa un administrador.
+ * @param incidenciasRepository repositorio que carga y actualiza la incidencia.
  * @param administracionRepository repositorio para obtener los técnicos disponibles.
  */
 class DetalleIncidenciaTecnicoAdminViewModelFactory(
@@ -341,6 +343,7 @@ class DetalleIncidenciaTecnicoAdminViewModelFactory(
      *
      * @param modelClass clase del ViewModel que se debe crear.
      * @return instancia del tipo solicitado.
+     * @throws IllegalArgumentException si la clase no corresponde a este ViewModel.
      */
     override fun <T : ViewModel> create(modelClass: Class<T>): T {
         if (modelClass.isAssignableFrom(DetalleIncidenciaTecnicoAdminViewModel::class.java)) {

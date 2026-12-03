@@ -38,6 +38,7 @@ import com.example.helpdeskpro.vista.componentes.toolbarComponenete.ToolbarCompo
  * @param crearCuentaViewModel ViewModel que mantiene y valida el formulario.
  * @param modifier modificador aplicado a la pantalla.
  * @param onVolverLogin acción para regresar al inicio de sesión.
+ * @param onCuentaCreada acción ejecutada al confirmar que la cuenta se creó.
  */
 @Composable
 fun CrearCuentaPage(
@@ -88,6 +89,20 @@ fun CrearCuentaPage(
     )
 }
 
+/**
+ * Presenta el formulario de registro a partir del estado y las acciones recibidas.
+ *
+ * @param uiState valores, errores y estado de carga del formulario.
+ * @param onNombreChange acción ejecutada al cambiar el nombre.
+ * @param onApellidosChange acción ejecutada al cambiar los apellidos.
+ * @param onEmailChange acción ejecutada al cambiar el correo.
+ * @param onTelefonoChange acción ejecutada al cambiar el teléfono.
+ * @param onPasswordChange acción ejecutada al cambiar la contraseña.
+ * @param onDepartamentoChange acción ejecutada al cambiar el departamento.
+ * @param onGuardar acción ejecutada al solicitar el registro.
+ * @param onVolverLogin acción para regresar al inicio de sesión.
+ * @param modifier modificador aplicado al contenido.
+ */
 @Composable
 private fun CrearCuentaPageContent(
     uiState: CrearCuentaUiState,
@@ -137,6 +152,7 @@ private fun CrearCuentaPageContent(
 
 @Preview(showBackground = true, widthDp = 390, heightDp = 844)
 @Composable
+/** Previsualiza el formulario de creación de cuenta. */
 private fun CrearCuentaPagePreview() {
     HelpdeskProTheme(dynamicColor = false) {
         Surface(

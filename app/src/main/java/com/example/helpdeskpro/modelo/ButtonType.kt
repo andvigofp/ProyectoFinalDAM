@@ -26,12 +26,10 @@ enum class ButtonType { PRIMARY, SECONDARY, DANGER, OUTLINE }
  * - Estado habilitado o deshabilitado
  *
  * @Author Andrés
- * @param nombre Identificador del recurso string (R.string.*)
- * Determina el estilo visual aplicado (colores, borde, etc.).
- * Por defecto se establece como PRIMARY.
+ * @param nombre identificador del recurso string que proporciona el texto del botón.
  *
- * @param type Tipo de botón definido por la enumeración ButtonType.
- * Permite controlar la interacción del usuario según el estado de la pantalla,
+ * @param type tipo de botón definido por [ButtonType], que determina su estilo visual.
+ * @param enabled indica si el botón está habilitado para recibir interacciones.
  */
 data class ButtonData(
     val nombre: Int,

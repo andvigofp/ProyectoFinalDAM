@@ -46,8 +46,12 @@ import com.example.helpdeskpro.vista.componentes.toolbarComponenete.ToolbarCompo
  *
  * @param perfilViewModel ViewModel que carga y mantiene los datos del perfil.
  * @param modifier modificador aplicado a la página.
+ * @param modoTecnico indica si se muestra la navegación específica del técnico.
+ * @param modoAdmin indica si se muestra la navegación del panel de administración.
  * @param onInicio acción de navegación a Inicio.
  * @param onNueva acción de navegación al formulario de nueva incidencia.
+ * @param onUsuarios acción de navegación a la gestión de usuarios.
+ * @param onVolver acción para regresar a la pantalla anterior.
  * @param onEditarPerfil acción para iniciar la edición del perfil.
  * @param onCerrarSesion acción para cerrar la sesión.
  */
@@ -194,6 +198,7 @@ fun PerfilPage(
 
 @Preview(showBackground = true, widthDp = 390, heightDp = 844)
 @Composable
+/** Previsualiza la página de perfil. */
 private fun PerfilPagePreview() {
     HelpdeskProTheme(dynamicColor = false) {
         val perfilViewModel = remember {

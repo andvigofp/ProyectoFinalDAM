@@ -11,6 +11,8 @@ package com.example.helpdeskpro.viemodel.ustate
  * @param errorMessage error general del inicio de sesión.
  * @param loginSuccess indica si el inicio de sesión terminó correctamente.
  * @param userId identificador del usuario autenticado, si existe.
+ * @param userRole rol del usuario autenticado, si existe.
+ * @param userName nombre del usuario autenticado, si existe.
  */
 data class LoginUiState(
     val email: String="",

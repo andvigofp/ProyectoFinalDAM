@@ -14,6 +14,13 @@ import java.util.Locale
 class AuthRepositoryInMemory(
     private val store: InMemoryHelpdeskStore
 ) : AuthRepository {
+    /**
+     * Comprueba las credenciales contra las cuentas almacenadas.
+     *
+     * @param credenciales correo y contraseña proporcionados.
+     * @return sesión del usuario autenticado.
+     * @throws IllegalArgumentException si las credenciales no son válidas o la cuenta está inactiva.
+     */
     override suspend fun iniciarSesion(credenciales: LoginDTO): SesionUsuarioDTO {
         val usuario = store.usuarios.values.firstOrNull {
             it.perfil.email.equals(credenciales.email.trim(), ignoreCase = true) &&
@@ -28,6 +35,13 @@ class AuthRepositoryInMemory(
         )
     }
 
+    /**
+     * Crea una cuenta en el almacén compartido.
+     *
+     * @param datos datos personales y credenciales de la nueva cuenta.
+     * @return sesión asociada a la cuenta creada.
+     * @throws IllegalArgumentException si ya existe una cuenta con ese correo.
+     */
     override suspend fun crearCuenta(datos: CrearCuentaDTO): SesionUsuarioDTO {
         if (store.usuarios.values.any {
                 it.perfil.email.equals(datos.email.trim(), ignoreCase = true)
@@ -56,6 +70,12 @@ class AuthRepositoryInMemory(
         )
     }
 
+    /**
+     * Verifica que exista una cuenta activa para el correo solicitado.
+     *
+     * @param solicitud correo de la cuenta que solicita recuperar la contraseña.
+     * @throws IllegalArgumentException si no existe una cuenta activa con ese correo.
+     */
     override suspend fun recuperarContrasena(solicitud: RecuperarContrasenaDTO) {
         if (store.usuarios.values.none {
                 it.perfil.email.equals(solicitud.email.trim(), ignoreCase = true) &&
@@ -66,6 +86,12 @@ class AuthRepositoryInMemory(
         }
     }
 
+    /**
+     * Indica que el restablecimiento no está disponible en el repositorio en memoria.
+     *
+     * @param solicitud correo, código de verificación y nueva contraseña.
+     * @throws IllegalStateException porque esta operación requiere el servidor.
+     */
     override suspend fun restablecerContrasena(solicitud: RestablecerContrasenaDTO) {
         throw IllegalStateException(
             "El restablecimiento de contraseña requiere la conexión con el servidor."

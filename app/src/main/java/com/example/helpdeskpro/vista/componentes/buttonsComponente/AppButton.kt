@@ -6,6 +6,14 @@ import androidx.compose.ui.res.stringResource
 import com.example.helpdeskpro.modelo.ButtonData
 import com.example.helpdeskpro.modelo.ButtonType
 
+/**
+ * Muestra un botón reutilizable con el estilo y estado definidos en [ButtonData].
+ *
+ * @param data configuración visual y estado de habilitación del botón.
+ * @param onClick acción ejecutada al pulsar el botón.
+ * @param modifier modificador aplicado al botón.
+ * @param text texto alternativo; si es null se usa el recurso de [ButtonData].
+ */
 @Composable
 fun AppButton(
     data: ButtonData,

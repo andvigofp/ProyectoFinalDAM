@@ -25,6 +25,18 @@ import com.example.helpdeskpro.R
 import com.example.helpdeskpro.ui.theme.HelpdeskProTheme
 
 @OptIn(ExperimentalMaterial3Api::class)
+/**
+ * Muestra un selector desplegable para una opción del formulario de incidencia.
+ *
+ * @param label etiqueta del campo.
+ * @param value opción seleccionada actualmente.
+ * @param placeholder texto mostrado mientras no haya selección.
+ * @param options opciones disponibles.
+ * @param onOptionSelected acción ejecutada al seleccionar una opción.
+ * @param modifier modificador aplicado al selector.
+ * @param error mensaje de validación, si existe.
+ * @param enabled indica si el selector está habilitado.
+ */
 @Composable
 fun SelectorIncidenciaComponent(
     value: String,
@@ -89,6 +101,7 @@ fun SelectorIncidenciaComponent(
 
 @Preview(showBackground = true, widthDp = 360)
 @Composable
+/** Previsualiza el selector de categoría o prioridad de una incidencia. */
 private fun SelectorIncidenciaComponentPreview() {
     HelpdeskProTheme(dynamicColor = false) {
         SelectorIncidenciaComponent(

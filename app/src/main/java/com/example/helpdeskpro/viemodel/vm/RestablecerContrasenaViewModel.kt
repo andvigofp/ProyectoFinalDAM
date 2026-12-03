@@ -19,6 +19,14 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
+/**
+ * Mantiene y valida el formulario para restablecer una contraseña.
+ *
+ * @property uiState flujo observable del estado del formulario.
+ * @param application aplicación Android usada para obtener recursos.
+ * @param emailInicial correo asociado a la solicitud de recuperación.
+ * @param authRepository repositorio que restablece la contraseña.
+ */
 class RestablecerContrasenaViewModel(
     application: Application,
     emailInicial: String,
@@ -30,12 +38,22 @@ class RestablecerContrasenaViewModel(
     )
     val uiState: StateFlow<RestablecerContrasenaUiState> = _uiState.asStateFlow()
 
+    /**
+     * Actualiza el código conservando únicamente seis dígitos como máximo.
+     *
+     * @param codigo código introducido por el usuario.
+     */
     fun onCodigoChange(codigo: String) {
         _uiState.update {
             it.copy(codigo = codigo.filter(Char::isDigit).take(6), codigoError = null, errorMessage = null)
         }
     }
 
+    /**
+     * Actualiza la nueva contraseña y limpia los errores anteriores.
+     *
+     * @param contrasena nueva contraseña introducida.
+     */
     fun onNuevaContrasenaChange(contrasena: String) {
         _uiState.update {
             it.copy(
@@ -46,6 +64,9 @@ class RestablecerContrasenaViewModel(
         }
     }
 
+    /**
+     * Valida el correo, el código y la nueva contraseña, y solicita el cambio.
+     */
     fun restablecerContrasena() {
         val state = _uiState.value
         val emailError = when {
@@ -115,12 +136,26 @@ class RestablecerContrasenaViewModel(
     }
 }
 
+/**
+ * Crea instancias de [RestablecerContrasenaViewModel] asociadas a un correo.
+ *
+ * @param application aplicación Android asociada al ViewModel.
+ * @param email correo asociado a la solicitud de recuperación.
+ * @param authRepository repositorio que restablece la contraseña.
+ */
 class RestablecerContrasenaViewModelFactory(
     private val application: Application,
     private val email: String,
     private val authRepository: AuthRepository = AuthRepositoryInMemory(InMemoryHelpdeskStore())
 ) : ViewModelProvider.Factory {
 
+    /**
+     * Crea el ViewModel solicitado o falla si el tipo no está soportado.
+     *
+     * @param modelClass clase del ViewModel que se debe crear.
+     * @return instancia del tipo solicitado.
+     * @throws IllegalArgumentException si la clase no corresponde a este ViewModel.
+     */
     override fun <T : ViewModel> create(modelClass: Class<T>): T {
         if (modelClass.isAssignableFrom(RestablecerContrasenaViewModel::class.java)) {
             @Suppress("UNCHECKED_CAST")

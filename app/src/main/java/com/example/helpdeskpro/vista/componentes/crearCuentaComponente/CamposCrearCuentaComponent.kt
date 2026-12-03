@@ -21,6 +21,19 @@ import com.example.helpdeskpro.R
 import com.example.helpdeskpro.ui.theme.HelpdeskProTheme
 import com.example.helpdeskpro.viemodel.ustate.CrearCuentaUiState
 
+/**
+ * Muestra y conecta los campos del formulario de registro de una cuenta.
+ *
+ * @param uiState valores, errores y estado de carga del formulario.
+ * @param onNombreChange acción ejecutada al cambiar el nombre.
+ * @param onApellidosChange acción ejecutada al cambiar los apellidos.
+ * @param onEmailChange acción ejecutada al cambiar el correo.
+ * @param onTelefonoChange acción ejecutada al cambiar el teléfono.
+ * @param onPasswordChange acción ejecutada al cambiar la contraseña.
+ * @param onDepartamentoChange acción ejecutada al cambiar el departamento.
+ * @param onGuardar acción ejecutada al solicitar el registro.
+ * @param modifier modificador aplicado al contenedor de campos.
+ */
 @Composable
 fun CamposCrearCuentaComponent(
     uiState: CrearCuentaUiState,
@@ -167,6 +180,7 @@ fun CamposCrearCuentaComponent(
 
 @Preview(showBackground = true, widthDp = 390, heightDp = 844)
 @Composable
+/** Previsualiza los campos del formulario de creación de cuenta. */
 private fun CamposCrearCuentaComponentPreview() {
     HelpdeskProTheme(dynamicColor = false) {
         CamposCrearCuentaComponent(

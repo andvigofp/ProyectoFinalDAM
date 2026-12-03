@@ -13,6 +13,13 @@ import javax.crypto.spec.GCMParameterSpec
 
 internal class AndroidKeystoreTokenCipher {
 
+    /**
+     * Cifra un token usando una clave protegida por Android Keystore.
+     *
+     * @param token token que se va a cifrar.
+     * @return token cifrado codificado con el prefijo de formato y Base64.
+     * @throws IllegalStateException si no se puede cifrar el token.
+     */
     fun encrypt(token: String): String = try {
         val cipher = Cipher.getInstance(TRANSFORMATION)
         cipher.init(Cipher.ENCRYPT_MODE, getOrCreateKey())
@@ -27,6 +34,14 @@ internal class AndroidKeystoreTokenCipher {
         throw IllegalStateException("No se pudo cifrar el token de sesión.", exception)
     }
 
+    /**
+     * Descifra un token protegido por Android Keystore.
+     *
+     * @param value token cifrado con el formato reconocido por esta clase.
+     * @return token original en texto.
+     * @throws IllegalArgumentException si el valor no tiene un formato cifrado válido.
+     * @throws IllegalStateException si el token no se puede descifrar.
+     */
     fun decrypt(value: String): String {
         require(value.startsWith(ENCRYPTED_PREFIX)) { "El token no tiene un formato cifrado válido." }
 
@@ -47,6 +62,11 @@ internal class AndroidKeystoreTokenCipher {
         }
     }
 
+    /**
+     * Recupera la clave de Android Keystore o crea una si todavía no existe.
+     *
+     * @return clave AES usada para cifrar y descifrar tokens.
+     */
     @Synchronized
     private fun getOrCreateKey(): SecretKey {
         val keyStore = KeyStore.getInstance(ANDROID_KEY_STORE).apply { load(null) }
@@ -66,6 +86,12 @@ internal class AndroidKeystoreTokenCipher {
         return keyGenerator.generateKey()
     }
 
+    /**
+     * Recupera la clave existente de Android Keystore sin crear una nueva.
+     *
+     * @return clave AES previamente almacenada.
+     * @throws GeneralSecurityException si la clave no está disponible.
+     */
     private fun getExistingKey(): SecretKey {
         val keyStore = KeyStore.getInstance(ANDROID_KEY_STORE).apply { load(null) }
         return keyStore.getKey(KEY_ALIAS, null) as? SecretKey

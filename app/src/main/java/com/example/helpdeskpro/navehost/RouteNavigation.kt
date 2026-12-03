@@ -12,7 +12,11 @@ sealed interface RouteNavigation {
     @Serializable object Login : RouteNavigation
     /** Destino para solicitar la recuperación de contraseña. */
     @Serializable object RecuperarContrasena : RouteNavigation
-    /** Destino para validar el código recibido y establecer una contraseña nueva. */
+    /**
+     * Destino para validar el código recibido y establecer una contraseña nueva.
+     *
+     * @param email correo asociado al proceso de restablecimiento.
+     */
     @Serializable
     data class RestablecerContrasena(val email: String) : RouteNavigation
     /** Destino para registrar una cuenta. */
@@ -34,19 +38,36 @@ sealed interface RouteNavigation {
     @Serializable
     class HomeTecnico(val userId: String) : RouteNavigation
 
-    /** Destino del panel de administración. */
+    /**
+     * Destino del panel de administración.
+     *
+     * @param userId identificador del administrador autenticado.
+     */
     @Serializable
     class HomeAdmin(val userId: String) : RouteNavigation
 
-    /** Destino del listado general de incidencias del administrador. */
+    /**
+     * Destino del listado general de incidencias del administrador.
+     *
+     * @param userId identificador del administrador autenticado.
+     */
     @Serializable
     class AdminIncidencias(val userId: String) : RouteNavigation
 
-    /** Destino del listado de usuarios de administración. */
+    /**
+     * Destino del listado de usuarios de administración.
+     *
+     * @param userId identificador del administrador autenticado.
+     */
     @Serializable
     class AdminUsuarios(val userId: String) : RouteNavigation
 
-    /** Destino del formulario de alta o edición de un usuario. */
+    /**
+     * Destino del formulario de alta o edición de un usuario.
+     *
+     * @param userId identificador del administrador autenticado.
+     * @param usuarioId identificador del usuario que se edita, o null para crear uno nuevo.
+     */
     @Serializable
     class AdminUsuario(
         val userId: String,
@@ -61,7 +82,12 @@ sealed interface RouteNavigation {
     @Serializable
     class NuevaIncidencia(val userId: String) : RouteNavigation
 
-    /** Destino del detalle de una incidencia para el empleado que la creó. */
+    /**
+     * Destino del detalle de una incidencia para el empleado que la creó.
+     *
+     * @param userId identificador del empleado autenticado.
+     * @param incidenciaId identificador de la incidencia.
+     */
     @Serializable
     data class DetalleIncidenciaEmpleado(
         val userId: String,
@@ -79,6 +105,7 @@ sealed interface RouteNavigation {
      * @param fecha fecha de creación de la incidencia.
      * @param estado estado actual de la incidencia.
      * @param desdeHomeTecnico indica si el detalle se abrió desde el listado del técnico.
+     * @param desdeHomeAdmin indica si el detalle se abrió desde el listado del administrador.
      */
     @Serializable
     class DetalleIncidenciaTecnico(
@@ -97,6 +124,8 @@ sealed interface RouteNavigation {
      * Destino del perfil del usuario.
      *
      * @param userId identificador del usuario cuyo perfil se muestra.
+     * @param esTecnico indica si el usuario tiene rol de técnico.
+     * @param esAdmin indica si el usuario tiene rol de administrador.
      */
     @Serializable
     class Perfil(
@@ -105,7 +134,13 @@ sealed interface RouteNavigation {
         val esAdmin: Boolean = false
     ) : RouteNavigation
 
-    /** Destino común para editar los datos personales de cualquier tipo de usuario. */
+    /**
+     * Destino común para editar los datos personales de cualquier tipo de usuario.
+     *
+     * @param userId identificador del usuario cuyo perfil se edita.
+     * @param esTecnico indica si el usuario tiene rol de técnico.
+     * @param esAdmin indica si el usuario tiene rol de administrador.
+     */
     @Serializable
     class EditarPerfil(
         val userId: String,

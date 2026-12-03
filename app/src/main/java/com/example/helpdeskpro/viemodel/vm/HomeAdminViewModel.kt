@@ -17,6 +17,14 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
+/**
+ * Carga y mantiene el resumen de incidencias del panel de administración.
+ *
+ * @property uiState flujo observable del estado del panel.
+ * @param application aplicación Android usada para obtener recursos.
+ * @param userId identificador del administrador autenticado.
+ * @param administracionRepository repositorio que obtiene el resumen.
+ */
 class HomeAdminViewModel(
     application: Application,
     val userId: String,
@@ -26,6 +34,9 @@ class HomeAdminViewModel(
     private val _uiState = MutableStateFlow(HomeAdminUiState())
     val uiState: StateFlow<HomeAdminUiState> = _uiState.asStateFlow()
 
+    /**
+     * Carga el recuento de incidencias y actualiza el estado de la pantalla.
+     */
     fun cargarResumen() {
         if (_uiState.value.isLoading) return
 
@@ -54,12 +65,26 @@ class HomeAdminViewModel(
     }
 }
 
+/**
+ * Crea instancias de [HomeAdminViewModel] asociadas a un administrador.
+ *
+ * @param application aplicación Android asociada al ViewModel.
+ * @param userId identificador del administrador autenticado.
+ * @param administracionRepository repositorio que obtiene el resumen.
+ */
 class HomeAdminViewModelFactory(
     private val application: Application,
     private val userId: String,
     private val administracionRepository: AdministracionRepository =
         AdministracionRepositoryInMemory(InMemoryHelpdeskStore())
 ) : ViewModelProvider.Factory {
+    /**
+     * Crea el ViewModel solicitado o falla si el tipo no está soportado.
+     *
+     * @param modelClass clase del ViewModel que se debe crear.
+     * @return instancia del tipo solicitado.
+     * @throws IllegalArgumentException si la clase no corresponde a este ViewModel.
+     */
     override fun <T : ViewModel> create(modelClass: Class<T>): T {
         if (modelClass.isAssignableFrom(HomeAdminViewModel::class.java)) {
             @Suppress("UNCHECKED_CAST")

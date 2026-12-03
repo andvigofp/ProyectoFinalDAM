@@ -39,6 +39,7 @@ fun BotonRegistrarSolucionComponent(
 
 @Preview(showBackground = true, widthDp = 390)
 @Composable
+/** Previsualiza el botón para registrar una solución. */
 private fun BotonRegistrarSolucionComponentPreview() {
     HelpdeskProTheme(dynamicColor = false) {
         BotonRegistrarSolucionComponent(

@@ -90,6 +90,17 @@ fun LoginPage(
 }
 
 @Composable
+/**
+ * Presenta los campos y las acciones del inicio de sesión.
+ *
+ * @param uiState valores, errores y estado de carga del formulario.
+ * @param onEmailChange acción ejecutada al cambiar el correo.
+ * @param onPasswordChange acción ejecutada al cambiar la contraseña.
+ * @param onLogin acción ejecutada al confirmar el inicio de sesión.
+ * @param onForgotPassword acción para abrir la recuperación de contraseña.
+ * @param onCreateAccount acción para abrir el registro.
+ * @param modifier modificador aplicado al contenido.
+ */
 private fun LoginPageContent(
     uiState: LoginUiState,
     onEmailChange: (String) -> Unit,
@@ -176,6 +187,7 @@ private fun LoginPageContent(
 
 @Preview(showBackground = true, widthDp = 360, heightDp = 800)
 @Composable
+/** Previsualiza la pantalla de inicio de sesión. */
 private fun LoginPagePreview() {
     HelpdeskProTheme(dynamicColor = false) {
         LoginPageContent(

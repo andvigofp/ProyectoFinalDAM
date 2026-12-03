@@ -18,6 +18,15 @@ import androidx.compose.ui.unit.dp
 import com.example.helpdeskpro.R
 import com.example.helpdeskpro.ui.theme.HelpdeskProTheme
 
+/**
+ * Muestra el campo de texto para introducir el título de una incidencia.
+ *
+ * @param titulo título actual.
+ * @param onTituloChange acción ejecutada al cambiar el título.
+ * @param modifier modificador aplicado al campo.
+ * @param error mensaje de validación del título, si existe.
+ * @param enabled indica si el campo está habilitado.
+ */
 @Composable
 fun CampoTituloIncidenciaComponent(
     titulo: String,
@@ -49,6 +58,15 @@ fun CampoTituloIncidenciaComponent(
     }
 }
 
+/**
+ * Muestra el campo multilínea para describir una incidencia.
+ *
+ * @param descripcion descripción actual.
+ * @param onDescripcionChange acción ejecutada al cambiar la descripción.
+ * @param modifier modificador aplicado al campo.
+ * @param error mensaje de validación de la descripción, si existe.
+ * @param enabled indica si el campo está habilitado.
+ */
 @Composable
 fun DescripcionIncidenciaComponent(
     descripcion: String,
@@ -82,6 +100,7 @@ fun DescripcionIncidenciaComponent(
 
 @Preview(showBackground = true, widthDp = 360)
 @Composable
+/** Previsualiza el campo de título de incidencia. */
 private fun CampoTituloIncidenciaComponentPreview() {
     HelpdeskProTheme(dynamicColor = false) {
         CampoTituloIncidenciaComponent(
@@ -93,6 +112,7 @@ private fun CampoTituloIncidenciaComponentPreview() {
 
 @Preview(showBackground = true, widthDp = 360)
 @Composable
+/** Previsualiza el campo de descripción de incidencia. */
 private fun DescripcionIncidenciaComponentPreview() {
     HelpdeskProTheme(dynamicColor = false) {
         DescripcionIncidenciaComponent(

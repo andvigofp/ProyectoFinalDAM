@@ -18,6 +18,26 @@ import androidx.compose.ui.unit.dp
 import com.example.helpdeskpro.R
 import com.example.helpdeskpro.vista.componentes.crearCuentaComponente.SelectorCuentaComponent
 
+/**
+ * Muestra los campos editables de un usuario en el formulario de administración.
+ *
+ * @param nombre nombre actual del usuario.
+ * @param apellidos apellidos actuales del usuario.
+ * @param email correo electrónico actual.
+ * @param telefono teléfono actual.
+ * @param password contraseña introducida para la cuenta.
+ * @param rol rol seleccionado para el usuario.
+ * @param departamento departamento seleccionado.
+ * @param onNombreChange acción ejecutada al cambiar el nombre.
+ * @param onApellidosChange acción ejecutada al cambiar los apellidos.
+ * @param onEmailChange acción ejecutada al cambiar el correo.
+ * @param onTelefonoChange acción ejecutada al cambiar el teléfono.
+ * @param onPasswordChange acción ejecutada al cambiar la contraseña.
+ * @param onRolChange acción ejecutada al cambiar el rol.
+ * @param onDepartamentoChange acción ejecutada al cambiar el departamento.
+ * @param modifier modificador aplicado al contenedor de campos.
+ * @param emailEditable indica si el correo se puede modificar.
+ */
 @Composable
 fun CamposAdminUsuarioComponent(
     nombre: String,
@@ -102,6 +122,17 @@ fun CamposAdminUsuarioComponent(
     }
 }
 
+/**
+ * Muestra un campo de texto etiquetado para el formulario de usuario.
+ *
+ * @param label etiqueta visible del campo.
+ * @param value valor actual del campo.
+ * @param placeholder texto de ayuda mostrado cuando el campo está vacío.
+ * @param onValueChange acción ejecutada al cambiar el contenido.
+ * @param keyboardType tipo de teclado solicitado.
+ * @param visualTransformation transformación visual aplicada al valor.
+ * @param enabled indica si el campo está habilitado.
+ */
 @Composable
 private fun CampoAdminUsuario(
     label: String,

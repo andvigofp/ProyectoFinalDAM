@@ -45,6 +45,10 @@ import com.example.helpdeskpro.vista.componentes.toolbarComponenete.ToolbarCompo
  * @param modifier modificador aplicado a la página.
  * @param onIncidenciaClick acción ejecutada al seleccionar una incidencia.
  * @param onPerfil acción de navegación al perfil.
+ * @param modoAdmin indica si la página se muestra dentro del panel de administración.
+ * @param onPanel acción de navegación al panel de administración.
+ * @param onUsuarios acción de navegación a la gestión de usuarios.
+ * @param tituloPersonalizado título opcional que sustituye al título predeterminado.
  */
 @Composable
 fun HomeTecnicoPage(
@@ -86,6 +90,22 @@ fun HomeTecnicoPage(
 }
 
 @Composable
+/**
+ * Construye la lista de incidencias del técnico y sus controles de búsqueda y filtro.
+ *
+ * @param uiState estado de carga, error y resultados filtrados.
+ * @param onFiltroEstadoChange acción ejecutada al cambiar el filtro de estado.
+ * @param onSearchQueryChange acción ejecutada al cambiar el texto de búsqueda.
+ * @param onIncidenciaClick acción ejecutada al seleccionar una incidencia.
+ * @param onPerfil acción de navegación al perfil.
+ * @param titulo título mostrado en la barra superior.
+ * @param etiquetasFiltro etiquetas visibles de los filtros de estado.
+ * @param textoCreador función composable que genera el texto del creador.
+ * @param modifier modificador aplicado al contenido.
+ * @param modoAdmin indica si se usa la navegación del panel de administración.
+ * @param onPanel acción de navegación al panel de administración.
+ * @param onUsuarios acción de navegación a la gestión de usuarios.
+ */
 private fun HomeTecnicoPageContent(
     uiState: HomeTecnicoUiState,
     onFiltroEstadoChange: (String?) -> Unit,
@@ -215,6 +235,11 @@ private fun HomeTecnicoPageContent(
     }
 }
 
+/**
+ * Centra el contenido de carga, error o lista vacía en la página del técnico.
+ *
+ * @param content contenido composable que se muestra centrado.
+ */
 @Composable
 private fun EstadoListaHomeTecnico(content: @Composable () -> Unit) {
     Box(
@@ -229,6 +254,7 @@ private fun EstadoListaHomeTecnico(content: @Composable () -> Unit) {
 
 @Preview(showBackground = true, widthDp = 390, heightDp = 844)
 @Composable
+/** Previsualiza la lista de incidencias asignadas al técnico. */
 private fun HomeTecnicoPagePreview() {
     HelpdeskProTheme(dynamicColor = false) {
         val incidencias = listOf(

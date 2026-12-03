@@ -25,6 +25,7 @@ import kotlinx.coroutines.launch
  * @param application aplicación Android usada para obtener recursos.
  * @param userId identificador del empleado autenticado.
  * @param incidenciaId identificador de la incidencia mostrada.
+ * @param incidenciasRepository repositorio que carga el detalle y guarda comentarios.
  */
 class DetalleIncidenciaEmpleadoViewModel(
     application: Application,
@@ -147,6 +148,7 @@ class DetalleIncidenciaEmpleadoViewModel(
  * @param application aplicación Android asociada al ViewModel.
  * @param userId identificador del empleado autenticado.
  * @param incidenciaId identificador de la incidencia seleccionada.
+ * @param incidenciasRepository repositorio que carga el detalle y guarda comentarios.
  */
 class DetalleIncidenciaEmpleadoViewModelFactory(
     private val application: Application,
@@ -160,6 +162,7 @@ class DetalleIncidenciaEmpleadoViewModelFactory(
      *
      * @param modelClass clase del ViewModel que se debe crear.
      * @return instancia del tipo solicitado.
+     * @throws IllegalArgumentException si la clase no corresponde a este ViewModel.
      */
     override fun <T : ViewModel> create(modelClass: Class<T>): T {
         if (modelClass.isAssignableFrom(DetalleIncidenciaEmpleadoViewModel::class.java)) {

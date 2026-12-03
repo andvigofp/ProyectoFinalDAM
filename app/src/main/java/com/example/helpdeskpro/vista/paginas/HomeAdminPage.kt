@@ -32,6 +32,15 @@ import com.example.helpdeskpro.vista.componentes.homeAdminComponente.AdminTab
 import com.example.helpdeskpro.vista.componentes.homeAdminComponente.ResumenIncidenciasAdminComponent
 import com.example.helpdeskpro.vista.componentes.toolbarComponenete.ToolbarComponent
 
+/**
+ * Muestra el panel de administración y conecta sus acciones de navegación.
+ *
+ * @param homeAdminViewModel ViewModel que carga el resumen de incidencias.
+ * @param modifier modificador aplicado a la página.
+ * @param onIncidencias acción de navegación al listado de incidencias.
+ * @param onUsuarios acción de navegación a la gestión de usuarios.
+ * @param onPerfil acción de navegación al perfil.
+ */
 @Composable
 fun HomeAdminPage(
     homeAdminViewModel: HomeAdminViewModel,
@@ -55,6 +64,15 @@ fun HomeAdminPage(
     )
 }
 
+/**
+ * Presenta el resumen y las acciones del panel a partir del estado recibido.
+ *
+ * @param uiState estado de carga, error y resumen del panel.
+ * @param onIncidencias acción de navegación al listado de incidencias.
+ * @param onUsuarios acción de navegación a la gestión de usuarios.
+ * @param onPerfil acción de navegación al perfil.
+ * @param modifier modificador aplicado al contenido.
+ */
 @Composable
 private fun HomeAdminPageContent(
     uiState: HomeAdminUiState,
@@ -121,6 +139,7 @@ private fun HomeAdminPageContent(
 
 @Preview(showBackground = true, widthDp = 390, heightDp = 844)
 @Composable
+/** Previsualiza el panel principal de administración. */
 private fun HomeAdminPagePreview() {
     HelpdeskProTheme(dynamicColor = false) {
         Surface(color = MaterialTheme.colorScheme.surface) {

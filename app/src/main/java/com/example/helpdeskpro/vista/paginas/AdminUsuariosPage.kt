@@ -32,6 +32,15 @@ import com.example.helpdeskpro.vista.componentes.adminUsuariosComponente.Usuario
 import com.example.helpdeskpro.vista.componentes.searchEmpleadoTecnicoAdminComponente.SearchComponente
 import com.example.helpdeskpro.vista.componentes.toolbarComponenete.ToolbarComponent
 
+/**
+ * Muestra la lista de usuarios administrables y permite buscarlos, crearlos o editarlos.
+ *
+ * @param adminUsuariosViewModel ViewModel que mantiene la lista y gestiona las operaciones.
+ * @param modifier modificador aplicado a la página.
+ * @param onVolver acción para regresar a la pantalla anterior.
+ * @param onNuevoUsuario acción de navegación al formulario de creación.
+ * @param onEditarUsuario acción de navegación al formulario del usuario seleccionado.
+ */
 @Composable
 fun AdminUsuariosPage(
     adminUsuariosViewModel: AdminUsuariosViewModel,
@@ -111,6 +120,7 @@ fun AdminUsuariosPage(
 
 @Preview(showBackground = true, widthDp = 390, heightDp = 844)
 @Composable
+/** Previsualiza la página de gestión de usuarios. */
 private fun AdminUsuariosPagePreview() {
     HelpdeskProTheme(dynamicColor = false) {
         AdminUsuariosPageContentPreview()
@@ -118,6 +128,7 @@ private fun AdminUsuariosPagePreview() {
 }
 
 @Composable
+/** Presenta una versión de muestra de la lista de usuarios administrables. */
 private fun AdminUsuariosPageContentPreview() {
     Scaffold(
         containerColor = MaterialTheme.colorScheme.surface,

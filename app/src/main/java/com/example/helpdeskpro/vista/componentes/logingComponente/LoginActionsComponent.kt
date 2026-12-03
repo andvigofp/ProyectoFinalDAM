@@ -12,6 +12,14 @@ import androidx.compose.ui.tooling.preview.Preview
 import com.example.helpdeskpro.R
 import com.example.helpdeskpro.ui.theme.HelpdeskProTheme
 
+/**
+ * Muestra las acciones para recuperar la contraseña o crear una cuenta.
+ *
+ * @param onForgotPassword acción para abrir la recuperación de contraseña.
+ * @param onCreateAccount acción para abrir el registro.
+ * @param modifier modificador aplicado a la fila.
+ * @param isLoading indica si las acciones deben quedar deshabilitadas.
+ */
 @Composable
 fun LoginActionsComponent(
     onForgotPassword: () -> Unit,
@@ -34,6 +42,7 @@ fun LoginActionsComponent(
 
 @Preview(showBackground = true, widthDp = 360)
 @Composable
+/** Previsualiza las acciones secundarias del inicio de sesión. */
 private fun LoginActionsComponentPreview() {
     HelpdeskProTheme(dynamicColor = false) {
         LoginActionsComponent(

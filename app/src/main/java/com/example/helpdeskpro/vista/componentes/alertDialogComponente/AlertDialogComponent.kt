@@ -105,6 +105,11 @@ fun AlertDialogComponent(
 
 /**
  * Versión simplificada para diálogos de información
+ *
+ * @param showDialog indica si se muestra el diálogo.
+ * @param onDismissRequest acción ejecutada al cerrar el diálogo.
+ * @param title título del diálogo.
+ * @param message contenido informativo del diálogo.
  */
 @Composable
 fun InfoDialog(
@@ -126,6 +131,16 @@ fun InfoDialog(
 
 /**
  * Diálogo de confirmación (Sí/No)
+ *
+ * @param showDialog indica si se muestra el diálogo.
+ * @param onDismissRequest acción ejecutada al cerrar el diálogo.
+ * @param title título del diálogo.
+ * @param message contenido de la confirmación.
+ * @param confirmButtonText texto del botón de confirmación.
+ * @param dismissButtonText texto del botón de cancelación.
+ * @param onConfirmClick acción ejecutada al confirmar.
+ * @param onDismissClick acción ejecutada al cancelar.
+ * @param isDestructive indica si la acción confirmada es destructiva.
  */
 @Composable
 fun ConfirmationDialog(
@@ -154,6 +169,12 @@ fun ConfirmationDialog(
 
 /**
  * Diálogo de éxito
+ *
+ * @param showDialog indica si se muestra el diálogo.
+ * @param onDismissRequest acción ejecutada al cerrar el diálogo.
+ * @param title título del diálogo.
+ * @param message mensaje de éxito.
+ * @param confirmButtonText texto del botón de confirmación.
  */
 @Composable
 fun SuccessDialog(
@@ -174,6 +195,12 @@ fun SuccessDialog(
 
 /**
  * Diálogo de error
+ *
+ * @param showDialog indica si se muestra el diálogo.
+ * @param onDismissRequest acción ejecutada al cerrar el diálogo.
+ * @param title título del diálogo.
+ * @param message mensaje de error.
+ * @param confirmButtonText texto del botón de confirmación.
  */
 @Composable
 fun ErrorDialog(
@@ -194,6 +221,7 @@ fun ErrorDialog(
 
 @Preview
 @Composable
+/** Previsualiza el diálogo de confirmación. */
 fun AlertDialogPreview() {
     AlertDialogComponent(
         showDialog = true,

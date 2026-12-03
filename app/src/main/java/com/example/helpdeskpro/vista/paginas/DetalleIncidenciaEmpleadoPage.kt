@@ -172,6 +172,7 @@ fun DetalleIncidenciaEmpleadoPage(
 
 @Preview(showBackground = true, widthDp = 390, heightDp = 844)
 @Composable
+/** Previsualiza el detalle de una incidencia para el empleado. */
 private fun DetalleIncidenciaEmpleadoPagePreview() {
     HelpdeskProTheme(dynamicColor = false) {
         val viewModel = remember {

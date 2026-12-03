@@ -29,6 +29,14 @@ import com.example.helpdeskpro.R
 import com.example.helpdeskpro.modelo.HomeTecnicoDTO
 import com.example.helpdeskpro.ui.theme.HelpdeskProTheme
 
+/**
+ * Muestra una incidencia asignada al técnico con sus datos principales.
+ *
+ * @param incidencia incidencia cuyos datos se presentan.
+ * @param onClick acción ejecutada al seleccionar la tarjeta.
+ * @param modifier modificador aplicado a la tarjeta.
+ * @param textoCreador función composable que genera el texto del creador.
+ */
 @Composable
 fun IncidenciaAsignadaCardComponent(
     incidencia: HomeTecnicoDTO,
@@ -96,6 +104,11 @@ fun IncidenciaAsignadaCardComponent(
     }
 }
 
+/**
+ * Muestra el estado de la incidencia en una etiqueta con color contextual.
+ *
+ * @param estado estado que se presenta.
+ */
 @Composable
 private fun EstadoIncidenciaTecnicoBadge(estado: String) {
     val normalizedState = estado.trim().uppercase().replace('_', ' ')
@@ -130,6 +143,7 @@ private fun EstadoIncidenciaTecnicoBadge(estado: String) {
 
 @Preview(showBackground = true, widthDp = 390)
 @Composable
+/** Previsualiza una tarjeta de incidencia asignada. */
 private fun IncidenciaAsignadaCardComponentPreview() {
     HelpdeskProTheme(dynamicColor = false) {
         IncidenciaAsignadaCardComponent(

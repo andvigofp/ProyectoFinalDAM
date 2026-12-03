@@ -12,6 +12,13 @@ import com.example.helpdeskpro.vista.componentes.buttonsComponente.AppButton
 import com.example.helpdeskpro.ui.theme.HelpdeskProTheme
 
 
+/**
+ * Muestra el botón de inicio de sesión y refleja el estado de carga.
+ *
+ * @param onClick acción ejecutada al pulsar el botón.
+ * @param modifier modificador aplicado al botón.
+ * @param isLoading indica si el inicio de sesión está en curso.
+ */
 @Composable
 fun BotonLoginComponent(
     onClick: () -> Unit,
@@ -30,6 +37,7 @@ fun BotonLoginComponent(
 
 @Preview(showBackground = true, widthDp = 360)
 @Composable
+/** Previsualiza el botón de inicio de sesión. */
 private fun BotonLoginComponentPreview() {
     HelpdeskProTheme(dynamicColor = false) {
         BotonLoginComponent(onClick = {})

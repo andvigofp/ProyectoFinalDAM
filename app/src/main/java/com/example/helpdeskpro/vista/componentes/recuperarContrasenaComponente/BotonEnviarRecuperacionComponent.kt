@@ -12,6 +12,13 @@ import com.example.helpdeskpro.vista.componentes.buttonsComponente.AppButton
 import com.example.helpdeskpro.ui.theme.HelpdeskProTheme
 
 
+/**
+ * Muestra el botón para solicitar el envío del código de recuperación.
+ *
+ * @param onClick acción ejecutada al pulsar el botón.
+ * @param modifier modificador aplicado al botón.
+ * @param isLoading indica si la solicitud está en curso.
+ */
 @Composable
 fun BotonEnviarRecuperacionComponent(
     onClick: () -> Unit,
@@ -30,6 +37,7 @@ fun BotonEnviarRecuperacionComponent(
 
 @Preview(showBackground = true, widthDp = 360)
 @Composable
+/** Previsualiza el botón de envío de recuperación. */
 private fun BotonEnviarRecuperacionComponentPreview() {
     HelpdeskProTheme(dynamicColor = false) {
         BotonEnviarRecuperacionComponent(onClick = {})
