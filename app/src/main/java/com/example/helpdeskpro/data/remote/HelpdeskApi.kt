@@ -17,7 +17,7 @@ interface HelpdeskApi {
      * @return token de sesión y datos del usuario autenticado.
      */
     @POST("api/auth/login")
-    suspend fun login(@Body request: LoginRequest): TokenResponse
+    suspend fun login(@Body request: LoginRequest): Response<TokenResponse>
 
     /**
      * Registra una cuenta de usuario.

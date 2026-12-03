@@ -41,15 +41,18 @@ class ExampleInstrumentedTest {
         val context = InstrumentationRegistry.getInstrumentation().targetContext
         val tokenStore = SessionTokenStore(context)
         val token = "instrumented-test-token"
+        val apiBaseUrl = "https://api.example.test/"
 
-        tokenStore.save(token)
+        tokenStore.save(token, apiBaseUrl)
         val dataStoreFile = File(context.filesDir, "datastore/helpdesk_session.preferences_pb")
         assertTrue(dataStoreFile.exists())
         assertFalse(String(dataStoreFile.readBytes(), Charsets.ISO_8859_1).contains(token))
         assertEquals(token, tokenStore.get())
+        assertEquals(apiBaseUrl, tokenStore.getApiBaseUrl())
 
         tokenStore.clear()
         assertNull(tokenStore.get())
+        assertNull(tokenStore.getApiBaseUrl())
     }
 
     @Test

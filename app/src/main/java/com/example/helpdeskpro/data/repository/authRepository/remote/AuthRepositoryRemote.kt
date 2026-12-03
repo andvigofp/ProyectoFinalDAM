@@ -15,6 +15,7 @@ import com.example.helpdeskpro.modelo.LoginDTO
 import com.example.helpdeskpro.modelo.RecuperarContrasenaDTO
 import com.example.helpdeskpro.modelo.RestablecerContrasenaDTO
 import com.example.helpdeskpro.modelo.SesionUsuarioDTO
+import retrofit2.HttpException
 
 class AuthRepositoryRemote(
     private val api: HelpdeskApi,
@@ -29,11 +30,21 @@ class AuthRepositoryRemote(
     override suspend fun iniciarSesion(credenciales: LoginDTO): SesionUsuarioDTO =
         apiCall {
             val response = api.login(LoginRequest(credenciales.email, credenciales.password))
-            tokenStore.save(response.token)
+            if (!response.isSuccessful) {
+                throw HttpException(response)
+            }
+            val tokenResponse = response.body() ?: throw IllegalStateException()
+            val apiBaseUrl = response.raw().request().url().newBuilder()
+                .encodedPath("/")
+                .query(null)
+                .fragment(null)
+                .build()
+                .toString()
+            tokenStore.save(tokenResponse.token, apiBaseUrl)
             SesionUsuarioDTO(
-                userId = response.usuario.id.toString(),
-                rol = response.usuario.rolNombre.toRoleCode(),
-                nombre = response.usuario.nombre
+                userId = tokenResponse.usuario.id.toString(),
+                rol = tokenResponse.usuario.rolNombre.toRoleCode(),
+                nombre = tokenResponse.usuario.nombre
             )
         }
 

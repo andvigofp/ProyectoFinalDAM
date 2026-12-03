@@ -34,6 +34,7 @@ private val Context.sessionDataStore by preferencesDataStore(
 class SessionTokenStore(context: Context) {
     private val dataStore = context.applicationContext.sessionDataStore
     private val tokenKey = stringPreferencesKey(TOKEN_KEY)
+    private val apiBaseUrlKey = stringPreferencesKey(API_BASE_URL_KEY)
     private val cipher = AndroidKeystoreTokenCipher()
 
     /**
@@ -60,25 +61,42 @@ class SessionTokenStore(context: Context) {
      * Cifra y guarda el token de sesión.
      *
      * @param token token que se va a almacenar.
+     * @param apiBaseUrl origen del servidor que emitió el token.
      */
-    suspend fun save(token: String) {
+    suspend fun save(token: String, apiBaseUrl: String? = null) {
         val encryptedToken = cipher.encrypt(token)
         dataStore.edit { preferences ->
             preferences[tokenKey] = encryptedToken
+            if (apiBaseUrl.isNullOrBlank()) {
+                preferences.remove(apiBaseUrlKey)
+            } else {
+                preferences[apiBaseUrlKey] = apiBaseUrl
+            }
         }
     }
 
     /**
-     * Elimina el token de sesión almacenado.
+     * Devuelve el origen de API que emitió el token de sesión actual.
+     *
+     * @return URL base del servidor autenticado, o null si aún no hay origen asociado.
+     */
+    fun getApiBaseUrl(): String? = runBlocking {
+        dataStore.data.first()[apiBaseUrlKey]
+    }
+
+    /**
+     * Elimina el token de sesión y el origen de API asociado.
      */
     suspend fun clear() {
         dataStore.edit { preferences ->
             preferences.remove(tokenKey)
+            preferences.remove(apiBaseUrlKey)
         }
     }
 
     private companion object {
         const val TOKEN_KEY = "jwt"
+        const val API_BASE_URL_KEY = "api_base_url"
         const val ENCRYPTED_TOKEN_PREFIX = "enc:v1:"
     }
 }
@@ -104,6 +122,23 @@ class HelpdeskApiClient(context: Context) {
                 //   van directas al respaldo, sin volver a esperar cada vez.
                 .addInterceptor(Interceptor { chain ->
                     val request = chain.request()
+                    val sessionBaseUrl = tokenStore.getApiBaseUrl()
+                    val isLoginRequest =
+                        request.url().encodedPath() == "/api/auth/login"
+                    if (sessionBaseUrl != null && !isLoginRequest) {
+                        val sessionBase = HttpUrl.parse(sessionBaseUrl)
+                            ?: throw IllegalStateException()
+                        val sessionRequest = request.newBuilder()
+                            .url(
+                                request.url().newBuilder()
+                                    .scheme(sessionBase.scheme())
+                                    .host(sessionBase.host())
+                                    .port(sessionBase.port())
+                                    .build()
+                            )
+                            .build()
+                        return@Interceptor chain.proceed(sessionRequest)
+                    }
                     val fallback = BuildConfig.API_FALLBACK_URL
                         .takeIf { it.isNotBlank() }
                         ?.let(HttpUrl::parse)
