@@ -286,9 +286,15 @@ private fun HomeTecnicoPagePreview() {
                 onFiltroEstadoChange = {},
                 onSearchQueryChange = {},
                 onIncidenciaClick = {},
-                titulo = "Incidencias asignadas",
-                etiquetasFiltro = listOf("Abiertas", "En progreso", "Resueltas"),
-                textoCreador = { creador -> "De: $creador" },
+                titulo = stringResource(R.string.assigned_incidents),
+                etiquetasFiltro = listOf(
+                    stringResource(R.string.filter_open),
+                    stringResource(R.string.filter_in_progress),
+                    stringResource(R.string.filter_resolved)
+                ),
+                textoCreador = { creador ->
+                    stringResource(R.string.incident_created_by, creador)
+                },
                 onPerfil = {}
             )
         }

@@ -13,10 +13,12 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.unit.dp
+import com.example.helpdeskpro.R
 import com.example.helpdeskpro.ui.theme.HelpdeskProTheme
 
 private data class FiltroEstado(
@@ -94,7 +96,11 @@ private fun FiltrosEstadoTecnicoComponentPreview() {
             filtroSeleccionado = null,
             onFiltroSeleccionado = {},
             modifier = Modifier.padding(8.dp),
-            etiquetas = listOf("Abiertas", "En progreso", "Resueltas")
+            etiquetas = listOf(
+                stringResource(R.string.filter_open),
+                stringResource(R.string.filter_in_progress),
+                stringResource(R.string.filter_resolved)
+            )
         )
     }
 }

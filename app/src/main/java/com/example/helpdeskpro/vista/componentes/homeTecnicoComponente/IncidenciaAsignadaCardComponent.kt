@@ -158,7 +158,9 @@ private fun IncidenciaAsignadaCardComponentPreview() {
             ),
             onClick = {},
             modifier = Modifier.fillMaxWidth(),
-            textoCreador = { creador -> "De: $creador" }
+            textoCreador = { creador ->
+                stringResource(R.string.incident_created_by, creador)
+            }
         )
     }
 }

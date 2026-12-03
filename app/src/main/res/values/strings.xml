@@ -15,6 +15,12 @@
     <string name="create">Crear</string>
     <string name="dialog_confirm">Confirmar</string>
     <string name="dialog_cancel">Cancelar</string>
+    <string name="dialog_success_title">¡Éxito!</string>
+    <string name="dialog_error_title">Error</string>
+    <string name="dialog_continue">Continuar</string>
+    <string name="dialog_accept">Aceptar</string>
+    <string name="dialog_preview_title">Título del diálogo</string>
+    <string name="dialog_preview_message">Este es un mensaje de ejemplo para mostrar cómo se ve el componente de diálogo en la aplicación.</string>
     <string name="confirm_action_title">Confirmar acción</string>
     <string name="confirm_login_title">Iniciar sesión</string>
     <string name="confirm_login_message">¿Quieres continuar e iniciar sesión?</string>

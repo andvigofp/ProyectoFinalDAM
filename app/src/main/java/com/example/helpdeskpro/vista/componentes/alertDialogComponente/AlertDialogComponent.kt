@@ -10,6 +10,7 @@ import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.res.stringResource
 import com.example.helpdeskpro.R
 import com.example.helpdeskpro.modelo.ButtonData
 import com.example.helpdeskpro.modelo.ButtonType
@@ -148,8 +149,8 @@ fun ConfirmationDialog(
     onDismissRequest: () -> Unit,
     title: String,
     message: String,
-    confirmButtonText: String = "Confirmar",
-    dismissButtonText: String = "Cancelar",
+    confirmButtonText: String = stringResource(R.string.dialog_confirm),
+    dismissButtonText: String = stringResource(R.string.dialog_cancel),
     onConfirmClick: () -> Unit,
     onDismissClick: () -> Unit = {},
     isDestructive: Boolean = false
@@ -180,9 +181,9 @@ fun ConfirmationDialog(
 fun SuccessDialog(
     showDialog: Boolean,
     onDismissRequest: () -> Unit,
-    title: String = "¡Éxito!",
+    title: String = stringResource(R.string.dialog_success_title),
     message: String,
-    confirmButtonText: String = "Continuar"
+    confirmButtonText: String = stringResource(R.string.dialog_continue)
 ) {
     AlertDialogComponent(
         showDialog = showDialog,
@@ -206,9 +207,9 @@ fun SuccessDialog(
 fun ErrorDialog(
     showDialog: Boolean,
     onDismissRequest: () -> Unit,
-    title: String = "Error",
+    title: String = stringResource(R.string.dialog_error_title),
     message: String,
-    confirmButtonText: String = "Aceptar"
+    confirmButtonText: String = stringResource(R.string.dialog_accept)
 ) {
     AlertDialogComponent(
         showDialog = showDialog,
@@ -226,8 +227,8 @@ fun AlertDialogPreview() {
     AlertDialogComponent(
         showDialog = true,
         onDismissRequest = {},
-        title = "Título del Diálogo",
-        message = "Este es un mensaje de ejemplo para mostrar cómo se ve el AlertDialogComponent en la aplicación.",
+        title = stringResource(R.string.dialog_preview_title),
+        message = stringResource(R.string.dialog_preview_message),
         onConfirmClick = { /* Acción al confirmar */ },
         onDismissClick = { /* Acción al cancelar */ },
         isDestructive = false
