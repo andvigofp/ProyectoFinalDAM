@@ -85,6 +85,21 @@ class SessionTokenStore(context: Context) {
     }
 
     /**
+     * Asocia el primer servidor que responde a una sesión antigua sin origen guardado.
+     *
+     * @param apiBaseUrl origen del servidor que respondió a la petición autenticada.
+     */
+    fun pinApiBaseUrlIfMissing(apiBaseUrl: String) {
+        runBlocking {
+            dataStore.edit { preferences ->
+                if (preferences[tokenKey] != null && preferences[apiBaseUrlKey] == null) {
+                    preferences[apiBaseUrlKey] = apiBaseUrl
+                }
+            }
+        }
+    }
+
+    /**
      * Elimina el token de sesión y el origen de API asociado.
      */
     suspend fun clear() {
@@ -125,7 +140,7 @@ class HelpdeskApiClient(context: Context) {
                     val sessionBaseUrl = tokenStore.getApiBaseUrl()
                     val isLoginRequest =
                         request.url().encodedPath() == "/api/auth/login"
-                    if (sessionBaseUrl != null && !isLoginRequest) {
+                    val response = if (sessionBaseUrl != null && !isLoginRequest) {
                         val sessionBase = HttpUrl.parse(sessionBaseUrl)
                             ?: throw IllegalStateException()
                         val sessionRequest = request.newBuilder()
@@ -137,33 +152,48 @@ class HelpdeskApiClient(context: Context) {
                                     .build()
                             )
                             .build()
-                        return@Interceptor chain.proceed(sessionRequest)
-                    }
-                    val fallback = BuildConfig.API_FALLBACK_URL
-                        .takeIf { it.isNotBlank() }
-                        ?.let(HttpUrl::parse)
-                    if (fallback == null || request.url().host() == fallback.host()) {
-                        return@Interceptor chain.proceed(request)
-                    }
-                    val retryRequest = request.newBuilder()
-                        .url(
-                            request.url().newBuilder()
-                                .scheme(fallback.scheme())
-                                .host(fallback.host())
-                                .port(fallback.port())
+                        chain.proceed(sessionRequest)
+                    } else {
+                        val fallback = BuildConfig.API_FALLBACK_URL
+                            .takeIf { it.isNotBlank() }
+                            ?.let(HttpUrl::parse)
+                        if (fallback == null || request.url().host() == fallback.host()) {
+                            chain.proceed(request)
+                        } else {
+                            val retryRequest = request.newBuilder()
+                                .url(
+                                    request.url().newBuilder()
+                                        .scheme(fallback.scheme())
+                                        .host(fallback.host())
+                                        .port(fallback.port())
+                                        .build()
+                                )
                                 .build()
-                        )
+                            if (System.currentTimeMillis() < usarRespaldoHasta) {
+                                chain.proceed(retryRequest)
+                            } else {
+                                try {
+                                    chain.withConnectTimeout(
+                                        ESPERA_PRINCIPAL_SEGUNDOS,
+                                        TimeUnit.SECONDS
+                                    ).proceed(request)
+                                } catch (exception: IOException) {
+                                    usarRespaldoHasta =
+                                        System.currentTimeMillis() + DURACION_RESPALDO_MS
+                                    chain.proceed(retryRequest)
+                                }
+                            }
+                        }
+                    }
+                    val responseUrl = response.request().url()
+                    val apiBaseUrl = responseUrl.newBuilder()
+                        .encodedPath("/")
+                        .query(null)
+                        .fragment(null)
                         .build()
-                    if (System.currentTimeMillis() < usarRespaldoHasta) {
-                        return@Interceptor chain.proceed(retryRequest)
-                    }
-                    try {
-                        chain.withConnectTimeout(ESPERA_PRINCIPAL_SEGUNDOS, TimeUnit.SECONDS)
-                            .proceed(request)
-                    } catch (exception: IOException) {
-                        usarRespaldoHasta = System.currentTimeMillis() + DURACION_RESPALDO_MS
-                        chain.proceed(retryRequest)
-                    }
+                        .toString()
+                    tokenStore.pinApiBaseUrlIfMissing(apiBaseUrl)
+                    response
                 })
                 .addInterceptor(Interceptor { chain ->
                     val request = chain.request().newBuilder().apply {

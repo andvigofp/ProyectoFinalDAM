@@ -43,7 +43,9 @@ class ExampleInstrumentedTest {
         val token = "instrumented-test-token"
         val apiBaseUrl = "https://api.example.test/"
 
-        tokenStore.save(token, apiBaseUrl)
+        tokenStore.save(token)
+        tokenStore.pinApiBaseUrlIfMissing(apiBaseUrl)
+        tokenStore.pinApiBaseUrlIfMissing("https://other.example.test/")
         val dataStoreFile = File(context.filesDir, "datastore/helpdesk_session.preferences_pb")
         assertTrue(dataStoreFile.exists())
         assertFalse(String(dataStoreFile.readBytes(), Charsets.ISO_8859_1).contains(token))

@@ -92,4 +92,26 @@ class IntegracionApiTest {
 
         assertEquals(HttpStatus.OK, respuesta.getStatusCode());
     }
+
+    @Test
+    void empleadoAutenticadoPuedeEnviarPostDeIncidencia() {
+        String token = loginYObtenerToken("carlos@helpdesk.com");
+        HttpHeaders cabeceras = new HttpHeaders();
+        cabeceras.setBearerAuth(token);
+        cabeceras.setContentType(MediaType.APPLICATION_JSON);
+        HttpEntity<String> peticion = new HttpEntity<>(
+                "{\"titulo\":\"Prueba de autorización\","
+                        + "\"descripcion\":\"No debe crear ningún registro\","
+                        + "\"categoriaId\":9223372036854775807,"
+                        + "\"prioridadId\":3}",
+                cabeceras
+        );
+
+        ResponseEntity<String> respuesta = restTemplate.exchange(
+                "/api/incidencias", HttpMethod.POST, peticion, String.class);
+
+        // La categoría inexistente devuelve 404 solo después de validar el JWT
+        // y obtener al empleado autenticado, sin insertar una incidencia.
+        assertEquals(HttpStatus.NOT_FOUND, respuesta.getStatusCode());
+    }
 }
