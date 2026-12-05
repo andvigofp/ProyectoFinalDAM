@@ -1,5 +1,45 @@
 # ProyectoFinalDAM
 
+## ¿Qué es HelpDesk Pro?
+
+HelpDesk Pro es una aplicación para Android que sirve para comunicar, gestionar
+y resolver las incidencias informáticas de una empresa. Una incidencia es
+cualquier problema que necesita solución: un ordenador que no arranca, un
+programa que falla o una conexión que no funciona.
+
+Cuando estos avisos llegan por teléfono, correo o de palabra, es fácil que se
+pierdan o que nadie sepa quién se ocupa de cada caso. Con HelpDesk Pro todas
+las incidencias quedan en un único sitio, con su estado y su historial:
+
+- **Empleado**: crea incidencias indicando título, descripción, categoría y
+  prioridad, y sigue en todo momento cómo van.
+- **Técnico**: consulta las incidencias, se las asigna, cambia su estado y
+  registra la solución aplicada.
+- **Administrador**: gestiona las incidencias y los usuarios, asigna técnicos y
+  ve un panel con el número de incidencias abiertas, en progreso y resueltas.
+
+Cada incidencia pasa por los estados **Abierta → En progreso → Resuelta**, y
+cada cambio queda guardado en el historial.
+
+## ¿A quién va dirigida?
+
+- **Pequeñas empresas** que gestionan sus problemas informáticos por llamadas,
+  correos o mensajes, sin ningún registro, y que no tienen presupuesto ni
+  personal para implantar las herramientas que usan las grandes empresas.
+- **Profesionales que empiezan en el soporte informático** y necesitan una
+  aplicación sencilla, que se aprenda a usar en minutos y les ayude a trabajar
+  de forma ordenada desde el primer día.
+
+## Cómo está conectado
+
+![Arquitectura y conexión de HelpDesk Pro](docs/arquitectura.png)
+
+La aplicación Android nunca se conecta directamente a la base de datos: todas
+las peticiones pasan por la API REST de Spring Boot (HTTP/HTTPS, JSON y token
+JWT), que consulta MySQL. La app intenta conectar primero con el backend local
+en Docker y, si no responde, usa el backend publicado en Railway. Los correos de
+recuperación de contraseña se envían con Resend (o con Gmail por SMTP en local).
+
 ## Conectar Android con Spring Boot
 
 La app Android usa `http://10.0.2.2:8080/` por defecto, que es la dirección del
