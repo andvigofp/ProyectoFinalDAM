@@ -49,6 +49,6 @@ Copy-Item $origen $destino -Force
 
 Write-Host ""
 Write-Host "APK lista: $PSScriptRoot\$destino" -ForegroundColor Green
-Write-Host "Pásala al móvil (cable, correo, Drive...) e instálala." -ForegroundColor Green
+Write-Host "Pásala al móvil (cable, correo, Drive...) e instàlala." -ForegroundColor Green
 Write-Host "Recuerda: el PC y el móvil deben estar en la MISMA red del hotspot" -ForegroundColor Yellow
 Write-Host "y el backend arrancado con: docker compose up -d" -ForegroundColor Yellow
