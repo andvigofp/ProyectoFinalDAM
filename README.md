@@ -48,9 +48,10 @@ en IntelliJ, inicia MySQL con la base `helpdesk_pro`; la conexión local usa los
 valores predeterminados de
 `helpdesk-pro_SpringBoot/src/main/resources/application.properties`.
 
-Las variables para esta ejecución se configuran en **Editar configuraciones >
-Variables de entorno** de IntelliJ; no se leen desde `.env` ni desde
-`.env.example`. Para enviar correos, define las variables necesarias:
+Para ejecutar Spring Boot desde IntelliJ, añade estas variables en la
+configuración de ejecución del Backend: **Editar configuraciones > Backend >
+Variables de entorno**. No se leen desde `.env` ni desde `.env.example`. Para
+enviar correos, define las variables necesarias:
 
 ```text
 GMAIL_USERNAME=tu-correo@gmail.com;GMAIL_APP_PASSWORD=tu-contraseña-de-aplicación;GMAIL_FROM=tu-correo@gmail.com;GMAIL_RECOVERY_TO=;RESEND_API_KEY=;RESEND_FROM=onboarding@resend.dev
@@ -96,18 +97,20 @@ la API con el parámetro opcional `busqueda`; por ejemplo,
 `GET /api/incidencias/usuario/3?busqueda=correo` o
 `GET /api/usuarios?busqueda=ana`.
 
-## Variables de entorno y base de datos
+12:50 07/12/2026
+En `.env`, configura las variables de correo para Docker:
 
-El `.env.example` de la raíz contiene únicamente las variables de correo que
-Docker Compose pasa al backend. Cópialo como `.env` y añade tus credenciales:
-
-```powershell
-Copy-Item .env.example .env
+```dotenv
+GMAIL_USERNAME=""
+GMAIL_APP_PASSWORD=""
+RESEND_API_KEY=""
+GMAIL_FROM=""
+GMAIL_RECOVERY_TO=""
 ```
 
 El `.env` está excluido por `.gitignore`; no subas tus credenciales al
 repositorio. Las variables de MySQL y JWT para Docker se mantienen en
-`docker-compose.yml`, no las añadas al `.env`.
+`docker-compose.yml`, no se añade en `.env`.
 
 La primera inicialización vacía de MySQL ejecuta
 `helpdesk-pro_SpringBoot/helpdesk_pro_mvp.sql`. El script crea la base
