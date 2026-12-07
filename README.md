@@ -43,12 +43,24 @@ recuperación de contraseña se envían con Resend (o con Gmail por SMTP en loca
 ## Conectar Android con Spring Boot
 
 La app Android usa `http://10.0.2.2:8080/` por defecto, que es la dirección del
-equipo anfitrión desde un emulador Android. Inicia MySQL con la base `helpdesk_pro`
-configurada en `helpdesk-pro_SpringBoot/src/main/resources/application.properties`.
-Para enviar correos de recuperación, configura `GMAIL_USERNAME` y
-`GMAIL_APP_PASSWORD` como variables de entorno en la configuración de ejecución
-de Spring Boot en IntelliJ. Usa una contraseña de aplicación de Google, no la
-contraseña normal de la cuenta. Reinicia Spring Boot después de cambiar estas
+equipo anfitrión desde un emulador Android. Para ejecutar el backend directamente
+en IntelliJ, inicia MySQL con la base `helpdesk_pro`; la conexión local usa los
+valores predeterminados de
+`helpdesk-pro_SpringBoot/src/main/resources/application.properties`.
+
+Las variables para esta ejecución se configuran en **Editar configuraciones >
+Variables de entorno** de IntelliJ; no se leen desde `.env` ni desde
+`.env.example`. Para enviar correos, define las variables necesarias:
+
+```text
+GMAIL_USERNAME=tu-correo@gmail.com;GMAIL_APP_PASSWORD=tu-contraseña-de-aplicación;GMAIL_FROM=tu-correo@gmail.com;GMAIL_RECOVERY_TO=;RESEND_API_KEY=;RESEND_FROM=onboarding@resend.dev
+```
+
+Usa una contraseña de aplicación de Google, no la contraseña normal de la
+cuenta. Como alternativa a Gmail, configura `RESEND_API_KEY` y `RESEND_FROM`;
+cuando hay una clave de Resend, el backend prioriza ese servicio. Si tu MySQL
+local usa credenciales distintas de las predeterminadas, añade también
+`DB_URL`, `DB_USER` y `DB_PASSWORD`. Reinicia Spring Boot después de cambiar las
 variables. Arranca el backend desde su carpeta:
 
 ```powershell
@@ -86,32 +98,16 @@ la API con el parámetro opcional `busqueda`; por ejemplo,
 
 ## Variables de entorno y base de datos
 
-Docker Compose usa el archivo `.env` de la raíz para pasar la configuración de
-correo al backend. Está excluido por `.gitignore` y no debe subirse al
-repositorio. La conexión a MySQL y la configuración JWT de Docker ya están
-definidas en `docker-compose.yml`; no hace falta incluirlas en este `.env`.
-Cuando Spring Boot se ejecuta fuera de Docker, configura sus variables en la
-ejecución de IntelliJ, como se explica más abajo.
-
-```env
-GMAIL_USERNAME=
-GMAIL_APP_PASSWORD=
-GMAIL_FROM=
-GMAIL_RECOVERY_TO=
-RESEND_API_KEY=
-RESEND_FROM=onboarding@resend.dev
-```
-
-Para Docker Compose, ejecuta desde la raíz del proyecto:
+El `.env.example` de la raíz contiene únicamente las variables de correo que
+Docker Compose pasa al backend. Cópialo como `.env` y añade tus credenciales:
 
 ```powershell
-docker compose up --build -d
+Copy-Item .env.example .env
 ```
 
-Rellena las variables de correo del `.env` con tus credenciales reales antes de
-arrancar el backend si quieres enviar correos. No copies `.env.example` como
-`.env`: contiene la configuración de Spring Boot, no la plantilla de variables
-que Docker Compose lee.
+El `.env` está excluido por `.gitignore`; no subas tus credenciales al
+repositorio. Las variables de MySQL y JWT para Docker se mantienen en
+`docker-compose.yml`, no las añadas al `.env`.
 
 La primera inicialización vacía de MySQL ejecuta
 `helpdesk-pro_SpringBoot/helpdesk_pro_mvp.sql`. El script crea la base
@@ -120,58 +116,6 @@ La primera inicialización vacía de MySQL ejecuta
 ```powershell
 docker compose down -v
 docker compose up --build -d
-```
-
-Cuando Spring Boot se ejecuta fuera de Docker, las mismas variables se pueden
-configurar en `DB_URL`, `DB_USER` y `DB_PASSWORD` dentro de la configuración de
-ejecución de IntelliJ. Spring lee esos valores en
-`helpdesk-pro_SpringBoot/src/main/resources/application.properties`.
-
-### Configuración de Spring Boot
-
-La configuración de `helpdesk-pro_SpringBoot/src/main/resources/application.properties`
-usa estas propiedades y variables de entorno:
-
-```properties
-# Spring Boot
-spring.datasource.url=${DB_URL:jdbc:mysql://localhost:3306/helpdesk_pro?createDatabaseIfNotExist=true&allowPublicKeyRetrieval=true&useSSL=false&useUnicode=true&characterEncoding=UTF-8}
-spring.datasource.username=${DB_USER:}
-spring.datasource.password=${DB_PASSWORD:}
-
-# Hibernate/JPA
-spring.jpa.database-platform=org.hibernate.dialect.MySQLDialect
-spring.jpa.hibernate.ddl-auto=validate
-spring.jpa.show-sql=true
-
-# Configuración de la aplicación
-springdoc.api-docs.path=/api-helpdesk-pro
-spring.application.name=helpdesk-pro
-
-# JWT
-jwt.secreto=${JWT_SECRETO:helpdesk-pro-clave-de-desarrollo-2026-cambiar-en-produccion}
-jwt.duracion-ms=${JWT_DURACION_MS:86400000}
-
-# Gmail SMTP
-spring.mail.host=smtp.gmail.com
-spring.mail.port=587
-spring.mail.username=${GMAIL_USERNAME:}
-spring.mail.password=${GMAIL_APP_PASSWORD:}
-spring.mail.properties.mail.smtp.auth=true
-spring.mail.properties.mail.smtp.starttls.enable=true
-spring.mail.properties.mail.smtp.starttls.required=true
-app.mail.remitente=${GMAIL_FROM:${spring.mail.username}}
-app.mail.recuperacion-destinatario=${GMAIL_RECOVERY_TO:}
-
-# Resend
-resend.api.key=${RESEND_API_KEY:}
-app.mail.resend.remitente=${RESEND_FROM:onboarding@resend.dev}
-```
-
-En **Editar configuraciones > Variables de entorno** de IntelliJ, configura el
-correo con este formato (separado por punto y coma):
-
-```text
-GMAIL_USERNAME=;GMAIL_APP_PASSWORD=;GMAIL_RECOVERY_TO=;RESEND_API_KEY=;GMAIL_FROM=
 ```
 
 ## Despliegue con Docker
@@ -207,19 +151,14 @@ Esto levanta dos contenedores:
   backend conecta por el 3306 interno; no hay que cambiar nada en el código.
 - **Bases de datos independientes**: la de Docker y la de tu MySQL local no
   comparten datos.
-- **Variables de entorno**: `application.properties` toma la conexión de
-  `DB_URL`, `DB_USER` y `DB_PASSWORD`, con valores por defecto para desarrollo
-  local, así que el arranque con `mvnw spring-boot:run` sigue funcionando igual.
-  Las credenciales de correo se pueden poner en un fichero `.env` junto al
-  `docker-compose.yml` y Compose las inyecta al backend. Con Resend configura
+- **Variables de correo en Docker**: Docker Compose lee las variables de correo
+  del `.env` de la raíz y las pasa al backend. Con Resend configura
   `RESEND_API_KEY` y `RESEND_FROM`; el remitente debe pertenecer a un dominio
-  verificado en Resend. Si no defines `RESEND_FROM`, Docker usa
-  `onboarding@resend.dev`, que Resend limita a destinatarios autorizados en tu
-  cuenta. Con Gmail SMTP configura `GMAIL_USERNAME`,
-  `GMAIL_APP_PASSWORD` y, opcionalmente, `GMAIL_FROM`. Si hay una clave de
-  Resend, el backend prioriza Resend y no necesita credenciales SMTP; si no,
-  usa SMTP. Tras cambiar variables en `.env`, recrea el backend con
-  `docker compose up -d --force-recreate backend`.
+  verificado. Si no defines `RESEND_FROM`, se usa `onboarding@resend.dev`, que
+  Resend limita a destinatarios autorizados en tu cuenta. Como alternativa,
+  configura `GMAIL_USERNAME` y `GMAIL_APP_PASSWORD`. Si hay una clave de Resend,
+  el backend prioriza ese servicio. Tras cambiar el `.env`, recrea el backend
+  con `docker compose up -d --force-recreate backend`.
 
 La app Android no necesita cambios: el emulador sigue usando
 `http://10.0.2.2:8080/`, que el contenedor publica en el puerto 8080 del equipo.
