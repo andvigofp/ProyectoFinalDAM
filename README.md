@@ -84,6 +84,106 @@ la API con el parámetro opcional `busqueda`; por ejemplo,
 `GET /api/incidencias/usuario/3?busqueda=correo` o
 `GET /api/usuarios?busqueda=ana`.
 
+## Variables de entorno y base de datos
+
+El proyecto usa un archivo `.env` en la raíz para Docker Compose. Está excluido
+por `.gitignore` y no debe subirse al repositorio. Puedes crear `.env.example`
+como plantilla con valores ficticios.
+
+```env
+DB_NAME=helpdesk_pro
+DB_URL=jdbc:mysql://mysql:3306/helpdesk_pro?createDatabaseIfNotExist=true&allowPublicKeyRetrieval=true&useSSL=false&useUnicode=true&characterEncoding=UTF-8
+DB_USER=root
+DB_PASSWORD=cambia_esta_contrasena
+MYSQL_ROOT_PASSWORD=cambia_esta_contrasena
+JWT_SECRETO=cambia_por_una_clave_larga
+JWT_DURACION_MS=86400000
+GMAIL_USERNAME=
+GMAIL_APP_PASSWORD=
+GMAIL_FROM=
+GMAIL_RECOVERY_TO=
+RESEND_API_KEY=
+RESEND_FROM=onboarding@resend.dev
+```
+
+Para Docker Compose, ejecuta desde la raíz del proyecto:
+
+```powershell
+Copy-Item .env.example .env
+docker compose up --build -d
+```
+
+La primera inicialización vacía de MySQL ejecuta
+`helpdesk-pro_SpringBoot/helpdesk_pro_mvp.sql`. El script crea la base
+`helpdesk_pro`, las tablas y los datos de prueba. Para recrearla desde cero:
+
+```powershell
+docker compose down -v
+docker compose up --build -d
+```
+
+Cuando Spring Boot se ejecuta fuera de Docker, las mismas variables se pueden
+configurar en `DB_URL`, `DB_USER` y `DB_PASSWORD` dentro de la configuración de
+ejecución de IntelliJ. Spring lee esos valores en
+`helpdesk-pro_SpringBoot/src/main/resources/application.properties`.
+
+### Configuración de Spring Boot
+
+La configuración de `helpdesk-pro_SpringBoot/src/main/resources/application.properties`
+usa estas propiedades y variables de entorno:
+
+```properties
+# Spring Boot
+spring.datasource.url=${DB_URL:jdbc:mysql://localhost:3306/helpdesk_pro?createDatabaseIfNotExist=true&allowPublicKeyRetrieval=true&useSSL=false&useUnicode=true&characterEncoding=UTF-8}
+spring.datasource.username=${DB_USER:}
+spring.datasource.password=${DB_PASSWORD:}
+
+# Hibernate/JPA
+spring.jpa.database-platform=org.hibernate.dialect.MySQLDialect
+spring.jpa.hibernate.ddl-auto=validate
+spring.jpa.show-sql=true
+
+# Configuración de la aplicación
+springdoc.api-docs.path=/api-helpdesk-pro
+spring.application.name=helpdesk-pro
+
+# JWT
+jwt.secreto=${JWT_SECRETO:helpdesk-pro-clave-de-desarrollo-2026-cambiar-en-produccion}
+jwt.duracion-ms=${JWT_DURACION_MS:86400000}
+
+# Gmail SMTP
+spring.mail.host=smtp.gmail.com
+spring.mail.port=587
+spring.mail.username=${GMAIL_USERNAME:}
+spring.mail.password=${GMAIL_APP_PASSWORD:}
+spring.mail.properties.mail.smtp.auth=true
+spring.mail.properties.mail.smtp.starttls.enable=true
+spring.mail.properties.mail.smtp.starttls.required=true
+app.mail.remitente=${GMAIL_FROM:${spring.mail.username}}
+app.mail.recuperacion-destinatario=${GMAIL_RECOVERY_TO:}
+
+# Resend
+resend.api.key=${RESEND_API_KEY:}
+app.mail.resend.remitente=${RESEND_FROM:onboarding@resend.dev}
+```
+
+En **Editar configuraciones > Variables de entorno** de IntelliJ, configura el
+correo con este formato (separado por punto y coma):
+
+```text
+GMAIL_USERNAME=;GMAIL_APP_PASSWORD=;GMAIL_RECOVERY_TO=;RESEND_API_KEY=;GMAIL_FROM=
+```
+
+Para Docker, configura las variables de correo en el entorno del backend:
+
+```text
+GMAIL_USERNAME=""
+GMAIL_APP_PASSWORD=""
+RESEND_API_KEY=""
+GMAIL_FROM=""
+GMAIL_RECOVERY_TO=""
+```
+
 ## Despliegue con Docker
 
 El backend y la base de datos se pueden levantar juntos en contenedores con un
