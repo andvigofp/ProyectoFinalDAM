@@ -86,18 +86,14 @@ la API con el parámetro opcional `busqueda`; por ejemplo,
 
 ## Variables de entorno y base de datos
 
-El proyecto usa un archivo `.env` en la raíz para Docker Compose. Está excluido
-por `.gitignore` y no debe subirse al repositorio. Puedes crear `.env.example`
-como plantilla con valores ficticios.
+Docker Compose usa el archivo `.env` de la raíz para pasar la configuración de
+correo al backend. Está excluido por `.gitignore` y no debe subirse al
+repositorio. La conexión a MySQL y la configuración JWT de Docker ya están
+definidas en `docker-compose.yml`; no hace falta incluirlas en este `.env`.
+Cuando Spring Boot se ejecuta fuera de Docker, configura sus variables en la
+ejecución de IntelliJ, como se explica más abajo.
 
 ```env
-DB_NAME=helpdesk_pro
-DB_URL=jdbc:mysql://mysql:3306/helpdesk_pro?createDatabaseIfNotExist=true&allowPublicKeyRetrieval=true&useSSL=false&useUnicode=true&characterEncoding=UTF-8
-DB_USER=root
-DB_PASSWORD=cambia_esta_contrasena
-MYSQL_ROOT_PASSWORD=cambia_esta_contrasena
-JWT_SECRETO=cambia_por_una_clave_larga
-JWT_DURACION_MS=86400000
 GMAIL_USERNAME=
 GMAIL_APP_PASSWORD=
 GMAIL_FROM=
@@ -109,9 +105,13 @@ RESEND_FROM=onboarding@resend.dev
 Para Docker Compose, ejecuta desde la raíz del proyecto:
 
 ```powershell
-Copy-Item .env.example .env
 docker compose up --build -d
 ```
+
+Rellena las variables de correo del `.env` con tus credenciales reales antes de
+arrancar el backend si quieres enviar correos. No copies `.env.example` como
+`.env`: contiene la configuración de Spring Boot, no la plantilla de variables
+que Docker Compose lee.
 
 La primera inicialización vacía de MySQL ejecuta
 `helpdesk-pro_SpringBoot/helpdesk_pro_mvp.sql`. El script crea la base
@@ -172,16 +172,6 @@ correo con este formato (separado por punto y coma):
 
 ```text
 GMAIL_USERNAME=;GMAIL_APP_PASSWORD=;GMAIL_RECOVERY_TO=;RESEND_API_KEY=;GMAIL_FROM=
-```
-
-Para Docker, configura las variables de correo en el entorno del backend:
-
-```text
-GMAIL_USERNAME=""
-GMAIL_APP_PASSWORD=""
-RESEND_API_KEY=""
-GMAIL_FROM=""
-GMAIL_RECOVERY_TO=""
 ```
 
 ## Despliegue con Docker
