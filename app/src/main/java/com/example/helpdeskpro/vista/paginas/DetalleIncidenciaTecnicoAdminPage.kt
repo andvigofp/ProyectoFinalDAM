@@ -186,7 +186,10 @@ fun DetalleIncidenciaTecnicoAdminPage(
                         )
                     }
 
-                    ComentariosHistorialComponent()
+                    ComentariosHistorialComponent(
+                        comentarios = detalle.comentarios,
+                        historial = detalle.historial
+                    )
                 }
             }
 

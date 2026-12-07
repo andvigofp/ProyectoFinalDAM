@@ -159,7 +159,7 @@ class IncidenciasRepositoryInMemory(
         val incidencia = store.incidencias[incidenciaId]
             ?: throw NoSuchElementException("No se encontró la incidencia solicitada.")
         incidencia.detalle = incidencia.detalle.copy(estado = "RESUELTA")
-        store.agregarHistorial(incidenciaId, "Solución registrada: ${solucion.trim()}")
+        store.agregarHistorial(incidenciaId, "Solución aplicada: ${solucion.trim()}")
     }
 
     /**

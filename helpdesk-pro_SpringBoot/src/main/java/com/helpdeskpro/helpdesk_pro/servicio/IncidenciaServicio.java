@@ -269,7 +269,7 @@ public class IncidenciaServicio {
         incidencia.setFechaActualizacion(LocalDateTime.now());
 
         registrarHistorial(
-                "Solución registrada",
+                "Solución aplicada: " + solucion.trim(),
                 seguridadServicio.obtenerUsuarioActual(), incidencia
         );
 
