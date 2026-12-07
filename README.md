@@ -97,7 +97,7 @@ la API con el parámetro opcional `busqueda`; por ejemplo,
 `GET /api/incidencias/usuario/3?busqueda=correo` o
 `GET /api/usuarios?busqueda=ana`.
 
-12:50 07/12/2026
+
 En `.env`, configura las variables de correo para Docker:
 
 ```dotenv
